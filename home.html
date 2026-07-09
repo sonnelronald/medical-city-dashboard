@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>City Medical Portal | Operations Center</title>
+  <meta name="description" content="City Medical Portal — Real-time operations overview of equipment networks, dispatch logistics, and warehouse management."/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body class="bg-background text-on-surface">
+
+  <!-- Unified Navigation Wrappers -->
+  <div id="portal-header"></div>
+  <div class="flex">
+    <aside id="portal-sidebar"></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:ml-72 p-container-padding mt-16 pb-16 min-h-screen">
+      
+      <!-- Dashboard Top Header Section -->
+      <section class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-metric-lg font-metric-lg text-on-surface mb-1">Operations Central</h2>
+          <p class="text-body-md font-body-md text-on-surface-variant">Real-time status overview of City Medical equipment networks and support logistics.</p>
+        </div>
+        <div class="flex gap-2">
+          <div class="px-4 py-2 bg-surface-container-high rounded-full border border-outline-variant/30 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-primary pulse-teal"></span>
+            <span class="text-label-sm font-label-sm text-on-surface">Systems: Nominal</span>
+          </div>
+          <a href="operations.html" class="px-4 py-2 bg-secondary-container/20 border border-secondary-container/30 text-secondary rounded-full flex items-center gap-2 hover:bg-secondary/15 transition-all">
+            <span class="w-2 h-2 rounded-full bg-secondary surge-pulse"></span>
+            <span class="text-label-sm font-label-sm font-bold uppercase tracking-wider">Surge Alert Active</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- KPI Summary Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-card-gap mb-8">
+        <!-- Sales performance summaries -->
+        <a href="sales.html" class="glass-card rounded-xl p-5 flex flex-col justify-between group">
+          <div>
+            <div class="flex justify-between items-center text-on-surface-variant mb-2">
+              <span class="font-label-caps text-[11px]">SALES PERFORMANCE</span>
+              <span class="material-symbols-outlined text-primary">payments</span>
+            </div>
+            <h3 class="font-metric-lg text-metric-lg text-on-surface">R26,429.8K</h3>
+          </div>
+          <div class="mt-4 flex items-center gap-1.5 text-primary text-[12px] font-bold">
+            <span class="material-symbols-outlined text-[16px]">trending_up</span>
+            <span>+12.5% vs last month</span>
+          </div>
+        </a>
+
+        <!-- Agent state summaries -->
+        <a href="agent-monitoring.html" class="glass-card rounded-xl p-5 flex flex-col justify-between group">
+          <div>
+            <div class="flex justify-between items-center text-on-surface-variant mb-2">
+              <span class="font-label-caps text-[11px]">SUPPORT DISPATCHERS</span>
+              <span class="material-symbols-outlined text-primary">support_agent</span>
+            </div>
+            <h3 class="font-metric-lg text-metric-lg text-on-surface">24 / 28</h3>
+          </div>
+          <div class="mt-4 flex items-center gap-1.5 text-primary text-[12px]">
+            <span class="w-2 h-2 rounded-full bg-primary pulse-teal"></span>
+            <span class="font-bold">86% Utilization Rate</span>
+          </div>
+        </a>
+
+        <!-- Inventory alert summaries -->
+        <a href="inventory.html" class="glass-card rounded-xl p-5 flex flex-col justify-between group">
+          <div>
+            <div class="flex justify-between items-center text-on-surface-variant mb-2">
+              <span class="font-label-caps text-[11px]">CRITICAL WAREHOUSE</span>
+              <span class="material-symbols-outlined text-secondary">inventory_2</span>
+            </div>
+            <h3 class="font-metric-lg text-metric-lg text-secondary">12 Risks</h3>
+          </div>
+          <div class="mt-4 flex items-center gap-1.5 text-secondary text-[12px] font-bold">
+            <span class="material-symbols-outlined text-[16px]">warning</span>
+            <span>Requires urgent stock replenishment</span>
+          </div>
+        </a>
+
+        <!-- Operations flow summaries -->
+        <a href="operations.html" class="glass-card rounded-xl p-5 flex flex-col justify-between group">
+          <div>
+            <div class="flex justify-between items-center text-on-surface-variant mb-2">
+              <span class="font-label-caps text-[11px]">COMMAND TELEMETRY</span>
+              <span class="material-symbols-outlined text-tertiary">emergency_share</span>
+            </div>
+            <h3 class="font-metric-lg text-metric-lg text-tertiary">High Surge</h3>
+          </div>
+          <div class="mt-4 flex items-center gap-1.5 text-tertiary text-[12px] font-bold">
+            <span class="material-symbols-outlined text-[16px]">speed</span>
+            <span>4.1 min avg wait time</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Operations Split Grid (Charts & System logs) -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-card-gap">
+        <!-- Live volume trend SVG Graph -->
+        <div class="xl:col-span-2 glass-card rounded-2xl p-6 relative overflow-hidden">
+          <div class="flex justify-between items-start mb-6">
+            <div>
+              <p class="font-label-caps text-label-caps text-outline uppercase">Live Load Monitoring</p>
+              <h3 class="font-headline-md text-headline-md text-on-surface">Integrated Call Volume Surge</h3>
+            </div>
+            <a href="analytics.html" class="text-xs text-primary font-bold hover:underline flex items-center gap-1">
+              Details <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+          <div class="h-64 w-full relative">
+            <svg class="w-full h-full" viewBox="0 0 800 240">
+              <defs>
+                <linearGradient id="glow-grad" x1="0%" x2="0%" y1="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:rgb(239, 68, 68);stop-opacity:0.25"></stop>
+                  <stop offset="100%" style="stop-color:rgb(239, 68, 68);stop-opacity:0"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Chart Line -->
+              <path class="animated-line-path" d="M 0 170 Q 50 160 100 165 T 200 150 T 300 160 T 400 140 T 500 145 T 600 120 T 650 60 L 700 20 L 800 10" fill="none" stroke="#5bb8f5" stroke-width="3"></path>
+              <path d="M 600 120 L 650 60 L 700 20 L 800 10" fill="none" stroke="#ef4444" stroke-linecap="round" stroke-width="4"></path>
+              <path d="M 0 170 Q 50 160 100 165 T 200 150 T 300 160 T 400 140 T 500 145 T 600 120 L 650 60 L 700 20 L 800 10 L 800 240 L 0 240 Z" fill="url(#glow-grad)"></path>
+              <!-- Animated Pulse Dot -->
+              <circle cx="700" cy="20" fill="#ef4444" r="6">
+                <animate attributeName="r" dur="1.5s" repeatCount="indefinite" values="6;9;6"></animate>
+                <animate attributeName="opacity" dur="1.5s" repeatCount="indefinite" values="1;0.4;1"></animate>
+              </circle>
+            </svg>
+            <div class="absolute bottom-0 left-0 w-full flex justify-between text-[10px] text-outline font-label-caps mt-2">
+              <span>09:00 AM</span>
+              <span>09:20 AM</span>
+              <span>09:40 AM</span>
+              <span class="text-secondary font-bold">CURRENT LEVEL (SURGE)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Feed / Quick Actions -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">explore</span>
+            <span>Real-time Alerts</span>
+          </h3>
+          <div class="space-y-4 flex-1 overflow-y-auto max-h-60 pr-1 custom-scrollbar">
+            
+            <div class="p-3 bg-error-container/10 border border-error-container/20 rounded-lg flex gap-3">
+              <span class="material-symbols-outlined text-secondary">priority_high</span>
+              <div>
+                <p class="text-xs font-bold text-on-surface">Critical Surge Detected</p>
+                <p class="text-[11px] text-on-surface-variant">Call volume spiked to +42% at Zone C.</p>
+                <span class="text-[9px] font-mono text-outline">09:42 UTC</span>
+              </div>
+            </div>
+
+            <div class="p-3 bg-primary-container/10 border border-primary-container/20 rounded-lg flex gap-3">
+              <span class="material-symbols-outlined text-primary">local_shipping</span>
+              <div>
+                <p class="text-xs font-bold text-on-surface">Courier Dispatched (#ORD-SA-9281)</p>
+                <p class="text-[11px] text-on-surface-variant">Elena van Wyk is en route to Cape Town Medi-Clinic.</p>
+                <span class="text-[9px] font-mono text-outline">09:30 UTC</span>
+              </div>
+            </div>
+
+            <div class="p-3 bg-tertiary-container/10 border border-tertiary-container/20 rounded-lg flex gap-3">
+              <span class="material-symbols-outlined text-tertiary">inventory_2</span>
+              <div>
+                <p class="text-xs font-bold text-on-surface">Low Stock Alert</p>
+                <p class="text-[11px] text-on-surface-variant">Defibrillators out of stock at Sector 2 storage.</p>
+                <span class="text-[9px] font-mono text-outline">08:15 UTC</span>
+              </div>
+            </div>
+
+          </div>
+          <a href="notifications.html" class="mt-4 w-full bg-surface-container-high hover:bg-surface-bright text-primary border border-outline-variant/30 text-center py-2 rounded-lg text-xs font-bold transition-all">
+            Open Alert Center
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Action Operations Panel -->
+      <section class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-card-gap">
+        <a href="inventory.html" class="glass-card p-6 rounded-xl flex items-center gap-4 hover:border-primary/40">
+          <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-2xl">local_pharmacy</span>
+          </div>
+          <div>
+            <h4 class="font-headline-sm text-sm text-on-surface">Inventory Control</h4>
+            <p class="text-[11px] text-on-surface-variant">Allocate stocks, inspect categories, and track shipments.</p>
+          </div>
+        </a>
+
+        <a href="agent-monitoring.html" class="glass-card p-6 rounded-xl flex items-center gap-4 hover:border-primary/40">
+          <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-2xl">badge</span>
+          </div>
+          <div>
+            <h4 class="font-headline-sm text-sm text-on-surface">Agent Monitoring</h4>
+            <p class="text-[11px] text-on-surface-variant">Review dispatcher lists, tracking active timers.</p>
+          </div>
+        </a>
+
+        <a href="reports.html" class="glass-card p-6 rounded-xl flex items-center gap-4 hover:border-primary/40">
+          <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-2xl">receipt_long</span>
+          </div>
+          <div>
+            <h4 class="font-headline-sm text-sm text-on-surface">Call Logs & Database</h4>
+            <p class="text-[11px] text-on-surface-variant">Advanced search query filters and data CSV logs.</p>
+          </div>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="lg:ml-72 bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center text-xs text-on-surface-variant">
+    <p>© 2026 City Medical Portal. All Rights Reserved.</p>
+    <div class="flex gap-4">
+      <span class="status-pulse text-primary font-semibold">Node active: Johannesburg Hub</span>
+    </div>
+  </footer>
+
+</body>
+</html>

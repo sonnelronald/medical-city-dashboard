@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>City Medical Portal | Agent Monitoring</title>
+  <meta name="description" content="City Medical Portal — Real-time logistics performance monitoring and equipment order tracking for dispatchers."/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body class="bg-background text-on-surface">
+
+  <!-- Unified Navigation Wrappers -->
+  <div id="portal-header"></div>
+  <div class="flex">
+    <aside id="portal-sidebar"></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:ml-72 p-container-padding mt-16 pb-16 min-h-screen">
+      
+      <!-- Header Section -->
+      <section class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-metric-lg font-metric-lg text-on-surface mb-1">Agent Monitoring Grid</h2>
+          <p class="text-body-md font-body-md text-on-surface-variant">Real-time logistics performance and equipment order tracking.</p>
+        </div>
+        <div class="flex gap-2">
+          <div class="px-4 py-2 bg-surface-container-high rounded-full border border-outline-variant/30 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-primary pulse-teal"></span>
+            <span class="text-label-sm font-label-sm text-on-surface">12 Available</span>
+          </div>
+          <div class="px-4 py-2 bg-surface-container-high rounded-full border border-outline-variant/30 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-secondary surge-pulse"></span>
+            <span class="text-label-sm font-label-sm text-on-surface">4 Busy</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Agent Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-card-gap">
+        <!-- Card 1: Sibusiso Mokoena -->
+        <a href="profile.html" class="glass-card rounded-xl p-6 flex flex-col hover:border-primary/45 transition-colors">
+          <div class="flex items-start justify-between mb-4">
+            <div class="relative w-16 h-16">
+              <img alt="Sibusiso Mokoena" class="w-full h-full rounded-full object-cover border-2 border-secondary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvj34lrwRaxW60TYdF2cHWzjWrNCgkCA6YFUjNr6O6_o5SwXUc6f3iJx5spk4eSW6xp9x7_TYgSaSBYGTdpJL9Cj7i_CNUYvbVdW945XAaKfntWAXg3zik0brz6Jw8U3N3PysX4hifvwb2vMXO_auqP-zR_Hu2J98935EaEzKIqIS76J4oN2m3lw_w2vrB7cnEaELTxwIvS6jKE9FIFKlnIxAmb1liF9tXVdPGeHF7OySxCgOiI33XK2QqedNusD4ZP0GoHxxbe4Q"/>
+              <div class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-secondary border-2 border-surface-container-low surge-pulse"></div>
+            </div>
+            <div class="text-right">
+              <p class="text-label-caps font-label-caps text-on-surface-variant opacity-50 mb-1">DURATION</p>
+              <p class="text-headline-sm font-headline-sm text-primary font-mono tracking-tighter active-timer">09:31</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <h3 class="text-headline-sm font-headline-sm text-on-surface">Sibusiso Mokoena</h3>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="text-label-sm font-label-sm text-secondary font-bold uppercase tracking-wider">Busy</span>
+              <span class="text-label-sm font-label-sm text-on-surface-variant opacity-60">• Equipment Order</span>
+            </div>
+          </div>
+          <div class="mt-auto space-y-4">
+            <div class="flex justify-between text-label-sm font-label-sm">
+              <span class="text-on-surface-variant">Efficiency</span>
+              <span class="text-primary font-bold">82%</span>
+            </div>
+            <div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-primary rounded-full" style="width: 82%"></div>
+            </div>
+            <div class="flex justify-between items-center text-label-sm font-label-sm pt-2 border-t border-outline-variant/10">
+              <span class="text-on-surface-variant">Tasks Today</span>
+              <span class="text-on-surface">28</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2: Lerato Molefe -->
+        <div class="glass-card rounded-xl p-6 flex flex-col">
+          <div class="flex items-start justify-between mb-4">
+            <div class="relative w-16 h-16">
+              <img alt="Lerato Molefe" class="w-full h-full rounded-full object-cover border-2 border-primary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCcouh9W_3v9d1ZIfADQMKQSzbN-8Dzc-EcoxWSqMrKHHEFLdIWEQYASFkrV_asRo7U_Qj38VJlEot_OZsVJfcLScLf6YA7LKqbs6Sva9b2W6sQh1DKxNBjMNjsa9fAvKmg4IjAwBGf3QDfUjf-i1JecWqBAJ8jm7WwdUfaroXsNeOgVPUrDNpagfmz0auiX7gC3mPpaIje9d2tjaPXK1mWPR3PJaDl3ez7HcMLnw7F35JtDyt-Qs0i2m-hCheQWfb1Wo4-rzUZAM"/>
+              <div class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-primary border-2 border-surface-container-low pulse-teal"></div>
+            </div>
+            <div class="text-right">
+              <p class="text-label-caps font-label-caps text-on-surface-variant opacity-50 mb-1">IDLE</p>
+              <p class="text-headline-sm font-headline-sm text-on-surface font-mono tracking-tighter active-timer">08:04</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <h3 class="text-headline-sm font-headline-sm text-on-surface">Lerato Molefe</h3>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="text-label-sm font-label-sm text-primary font-bold uppercase tracking-wider">Available</span>
+              <span class="text-label-sm font-label-sm text-on-surface-variant opacity-60">• Waiting</span>
+            </div>
+          </div>
+          <div class="mt-auto space-y-4">
+            <div class="flex justify-between text-label-sm font-label-sm">
+              <span class="text-on-surface-variant">Efficiency</span>
+              <span class="text-primary font-bold">95%</span>
+            </div>
+            <div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-primary rounded-full" style="width: 95%"></div>
+            </div>
+            <div class="flex justify-between items-center text-label-sm font-label-sm pt-2 border-t border-outline-variant/10">
+              <span class="text-on-surface-variant">Tasks Today</span>
+              <span class="text-on-surface">34</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Thabo Khumalo -->
+        <div class="glass-card rounded-xl p-6 flex flex-col">
+          <div class="flex items-start justify-between mb-4">
+            <div class="relative w-16 h-16">
+              <img alt="Thabo Khumalo" class="w-full h-full rounded-full object-cover border-2 border-tertiary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNY2Pw_M1VtzKdl6J9Fpm-OkzLLSLUXToK3Z1opWoKR97o4SZvu-rLlqbl1HeV3G05BADk8K-9XHUH6EzupfbSmSYPJ8_WArxkldJ0h_1sWNrDKJZ5E64KJYJQwn5i7JwFSkVgs11GjyC8G34pkE43whFNeG2twDrIzC9DUTume5gHy_g7oSUPjkFu4de2vfwNXmC4Kx0Wlcvxqcr7fEI2hyEjwxKIotbVtLx6K2iIPclfKtg2s_yR91yIIoxlMEaTXZ630V_PNFs"/>
+              <div class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-tertiary border-2 border-surface-container-low"></div>
+            </div>
+            <div class="text-right">
+              <p class="text-label-caps font-label-caps text-on-surface-variant opacity-50 mb-1">TIME</p>
+              <p class="text-headline-sm font-headline-sm text-on-surface font-mono tracking-tighter active-timer">05:49</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <h3 class="text-headline-sm font-headline-sm text-on-surface">Thabo Khumalo</h3>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="text-label-sm font-label-sm text-tertiary font-bold uppercase tracking-wider">Coordinating</span>
+              <span class="text-label-sm font-label-sm text-on-surface-variant opacity-60">• Documentation</span>
+            </div>
+          </div>
+          <div class="mt-auto space-y-4">
+            <div class="flex justify-between text-label-sm font-label-sm">
+              <span class="text-on-surface-variant">Efficiency</span>
+              <span class="text-primary font-bold">76%</span>
+            </div>
+            <div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-primary rounded-full" style="width: 76%"></div>
+            </div>
+            <div class="flex justify-between items-center text-label-sm font-label-sm pt-2 border-t border-outline-variant/10">
+              <span class="text-on-surface-variant">Tasks Today</span>
+              <span class="text-on-surface">22</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Zanele Ndlovu -->
+        <div class="glass-card rounded-xl p-6 flex flex-col">
+          <div class="flex items-start justify-between mb-4">
+            <div class="relative w-16 h-16">
+              <img alt="Zanele Ndlovu" class="w-full h-full rounded-full object-cover border-2 border-secondary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsSEgN_gLh9SZ3GDIRpRf4qaS_D8OlSD6A-QDVZ_e2s0Z1R0LOBLqf-2UDtnALsG_r8-PReQHjD9Oig803wL03mBQvoQCzKkoJl_qLrMSSPB7OACsKtxbSWdDFGOcaAiI0-uxZUJ2c4Nw9nYZaX6cLgq6PHBZTvWOataCELB94bQ_Pqri2U0P1URy_XfK0VMh-iq_fdpcm4BHAHeBZbdXI6prxf7z1wt569E07ENCSFwFeWDsCiTUam5z9DhGjX7cfqrGHhVyoNwI"/>
+              <div class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-secondary border-2 border-surface-container-low surge-pulse"></div>
+            </div>
+            <div class="text-right">
+              <p class="text-label-caps font-label-caps text-on-surface-variant opacity-50 mb-1">DURATION</p>
+              <p class="text-headline-sm font-headline-sm text-primary font-mono tracking-tighter active-timer">06:34</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <h3 class="text-headline-sm font-headline-sm text-on-surface">Zanele Ndlovu</h3>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="text-label-sm font-label-sm text-secondary font-bold uppercase tracking-wider">Busy</span>
+              <span class="text-label-sm font-label-sm text-on-surface-variant opacity-60">• Batch Order</span>
+            </div>
+          </div>
+          <div class="mt-auto space-y-4">
+            <div class="flex justify-between text-label-sm font-label-sm">
+              <span class="text-on-surface-variant">Efficiency</span>
+              <span class="text-primary font-bold">89%</span>
+            </div>
+            <div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-primary rounded-full" style="width: 89%"></div>
+            </div>
+            <div class="flex justify-between items-center text-label-sm font-label-sm pt-2 border-t border-outline-variant/10">
+              <span class="text-on-surface-variant">Tasks Today</span>
+              <span class="text-on-surface">31</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="lg:ml-72 bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center text-xs text-on-surface-variant">
+    <p>© 2026 City Medical Portal. All Rights Reserved.</p>
+    <div class="flex gap-4">
+      <span class="status-pulse text-primary font-semibold">Node active: Johannesburg Hub</span>
+    </div>
+  </footer>
+
+</body>
+</html>

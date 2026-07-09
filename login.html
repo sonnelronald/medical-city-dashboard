@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>City Medical | Secure Access Login</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Inter:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link href="./assets/css/main.css" rel="stylesheet" />
+  <meta name="description"
+    content="City Medical — Secure login to the precision logistics and medical equipment operations portal." />
+  <script src="./assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+
+<body class="bg-background text-on-surface font-body-md overflow-hidden select-none h-screen w-screen relative">
+
+  <!-- Background Video Layer -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
+    <video class="w-full h-full object-cover grayscale opacity-40 mix-blend-luminosity" id="bg-video" loop muted
+      playsinline></video>
+    <div class="absolute inset-0 video-overlay"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="fixed top-0 left-0 w-full z-50 h-20 px-12 flex items-center justify-between liquid-glass border-none"
+    style="animation-delay: 0.1s;">
+    <div class="flex items-center gap-4 motion-stagger" style="animation-delay: 0.2s;">
+      <img src="./logo.png" alt="City Medical Wholesalers" class="h-9 w-auto object-contain" />
+      <span class="text-headline-md font-bold text-primary tracking-tight font-headline-md">City Medical
+        Wholesalers</span>
+    </div>
+    <div class="hidden md:flex items-center gap-10 motion-stagger" style="animation-delay: 0.3s;">
+      <a class="text-label-caps font-bold hover:text-primary transition-colors tracking-widest opacity-80"
+        href="#">INVENTORY</a>
+      <a class="text-label-caps font-bold hover:text-primary transition-colors tracking-widest opacity-80"
+        href="#">FLEET</a>
+      <a class="text-label-caps font-bold hover:text-primary transition-colors tracking-widest opacity-80"
+        href="#">ALERTS</a>
+    </div>
+    <div class="flex items-center gap-6 motion-stagger" style="animation-delay: 0.4s;">
+      <button
+        class="material-symbols-outlined text-on-surface-variant hover:text-on-surface transition-colors">search</button>
+      <div class="h-10 w-10 rounded-full border-2 border-primary/30 p-0.5 overflow-hidden">
+        <img class="w-full h-full object-cover rounded-full"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4orAgbsslm28MtncYf63o3XLg0kerpVeKpVRr7qCiJcE158bjqmfsuLfCuexgUCksIeX3sz8boYVI_NctWmK03trrw0gdnobSHAblvBBlqtqIlQ9D8yJEpFlRD04Evt7Bp_EZ7SXcDtdMXDhEbx-of3jyUD1NdbvWas39vtN_Ioq8mq6lcA7Z8BI5ysLDD2AcULytIKWYXYrBpZQpx2pk7rLSSxaU5wMSIN4ly5fjK0hwcMqT48_Wxven2QgncIQSV3hV0eg-kBk"
+          alt="Medical Admin" />
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
+    <div class="max-w-4xl space-y-8" id="hero-content">
+      <p class="text-label-caps text-primary tracking-[0.3em] font-bold motion-stagger" style="animation-delay: 0.5s;">
+        PRECISION LOGISTICS FOR 2026</p>
+      <h1 class="text-[64px] md:text-[84px] leading-[0.95] text-on-surface font-serif italic motion-stagger"
+        style="animation-delay: 0.6s;">
+        Welcome to City Medical <br />
+        <span class="text-primary-fixed-dim">Wholesalers</span>
+      </h1>
+      <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto motion-stagger" style="animation-delay: 0.7s;">
+        Unified orchestration for trauma units, cold-chain biologics, and emergency fleets. Experience clinical-grade
+        visibility through the next generation of logistics software.
+      </p>
+      <div class="pt-8 flex flex-col items-center gap-6 motion-stagger" style="animation-delay: 0.8s;">
+        <button
+          class="liquid-glass group px-12 py-5 rounded-full text-headline-sm font-bold flex items-center gap-3 hover:bg-primary/10 transition-all active:scale-95 pulse-teal"
+          id="cta-btn">
+          <span>Sign In to Terminal</span>
+          <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </button>
+        <button
+          class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors text-label-caps tracking-widest font-bold">
+          <span class="material-symbols-outlined text-sm">play_circle</span>
+          WATCH OPERATIONS DEMO
+        </button>
+      </div>
+    </div>
+
+    <!-- Email Capture Form -->
+    <div class="hidden max-w-md w-full liquid-glass p-12 rounded-[32px] space-y-8 backdrop-blur-xl" id="login-form">
+      <div class="text-left space-y-2">
+        <h3 class="text-headline-md font-serif italic text-primary">Terminal Access</h3>
+        <p class="text-on-surface-variant text-body-md">Enter your institutional credentials to continue.</p>
+      </div>
+      <form class="space-y-6" id="auth-form">
+        <div class="space-y-1.5 text-left">
+          <label class="text-label-caps text-on-surface-variant ml-2">INSTITUTIONAL EMAIL</label>
+          <input required id="email"
+            class="w-full bg-surface-container-low/50 border-outline-variant/30 rounded-2xl py-4 px-6 text-on-surface focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none"
+            placeholder="s.mokoena@medcity.com" type="email" value="s.mokoena@medcity.com" />
+        </div>
+        <div class="space-y-1.5 text-left">
+          <label class="text-label-caps text-on-surface-variant ml-2">ACCESS KEY</label>
+          <input required id="password"
+            class="w-full bg-surface-container-low/50 border-outline-variant/30 rounded-2xl py-4 px-6 text-on-surface focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none"
+            placeholder="••••••••••••" type="password" value="password123" />
+        </div>
+        <div class="flex items-center justify-between text-body-md">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input class="rounded border-outline-variant bg-surface-container text-primary focus:ring-primary"
+              type="checkbox" checked />
+            <span class="text-on-surface-variant">Remember me</span>
+          </label>
+          <a class="text-primary hover:underline" href="#">Forgot access?</a>
+        </div>
+        <button type="submit"
+          class="w-full bg-primary text-on-primary py-5 rounded-2xl font-bold text-headline-sm hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-primary/20">
+          Authorize Entry
+        </button>
+        <button
+          class="w-full text-on-surface-variant hover:text-on-surface text-label-caps tracking-widest font-bold pt-2"
+          id="back-btn" type="button">
+          RETURN TO OVERVIEW
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer Area -->
+  <footer class="fixed bottom-0 left-0 w-full p-8 flex justify-between items-end z-10 pointer-events-none">
+    <div class="flex gap-12 text-[10px] tracking-[0.2em] font-bold text-on-surface-variant motion-stagger"
+      style="animation-delay: 1s;">
+      <div class="space-y-1">
+        <p>LATENCY</p>
+        <p class="text-primary">12ms · GLOBAL SYNC</p>
+      </div>
+      <div class="space-y-1">
+        <p>NODES ACTIVE</p>
+        <p class="text-primary">4,821 · ONLINE</p>
+      </div>
+    </div>
+    <div class="text-[10px] tracking-[0.2em] font-bold text-on-surface-variant motion-stagger"
+      style="animation-delay: 1.1s;">
+      COPYRIGHT © 2026 CITY MEDICAL WHOLESALERS. ALL RIGHTS RESERVED.
+    </div>
+  </footer>
+
+  <!-- Video Initialization & Interaction Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const video = document.getElementById('bg-video');
+      const videoSrc = 'https://stream.mux.com/kimF2ha9zLrX64H00UgLGPflCzNtl1T0215MlAmeOztv8.m3u8';
+
+      if (Hls.isSupported()) {
+        const hls = new Hls();
+        hls.loadSource(videoSrc);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, function () {
+          video.play().catch(e => console.log("Auto-play blocked"));
+        });
+      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = videoSrc;
+        video.addEventListener('loadedmetadata', function () {
+          video.play().catch(e => console.log("Auto-play blocked"));
+        });
+      }
+
+      const ctaBtn = document.getElementById('cta-btn');
+      const heroContent = document.getElementById('hero-content');
+      const loginForm = document.getElementById('login-form');
+      const backBtn = document.getElementById('back-btn');
+      const authForm = document.getElementById('auth-form');
+
+      ctaBtn.addEventListener('click', () => {
+        heroContent.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+        setTimeout(() => {
+          heroContent.classList.add('hidden');
+          loginForm.classList.remove('hidden');
+          loginForm.style.opacity = '1';
+        }, 400);
+      });
+
+      backBtn.addEventListener('click', () => {
+        loginForm.classList.add('opacity-0', 'scale-95');
+        setTimeout(() => {
+          loginForm.classList.add('hidden');
+          heroContent.classList.remove('hidden');
+          heroContent.classList.remove('opacity-0', 'scale-95');
+          heroContent.classList.add('opacity-1', 'scale-100');
+          heroContent.style.pointerEvents = 'auto';
+        }, 400);
+      });
+
+      // Handle Authentication Submission
+      authForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+
+        // Simulating different users depending on login email
+        let activeUser = {
+          name: "Sibusiso Mokoena",
+          role: "Chief Dispatch Lead",
+          shift: "06:00 - 14:00",
+          avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuBQvMZeTnsreRsJNpR0XjUMSvcmq6LxEViLwPVbbyopwjf2PtTZqq6v-htVTyrCaf8JREe0aoew_8v1WmhXA-RtqiXU2HPg0Ufx9A7KypgfXP1VSZDmnfh59mtqbwOMPF4NQGpwNGePDvrGDYuJ5JYWSmHPCaFPjFn3tVxByzrDlFddInPZdxhA5REaYMoycJtfJjPnnj13pKVOtjs1IqUp-MNBrC_j2IqlmnQPjnK8UJnpkMmMOQMGJRfJ23HKdf0Y6NWt9qUuWyw"
+        };
+
+        if (email.includes("dlamini")) {
+          activeUser = {
+            name: "Dr. M. Dlamini",
+            role: "Logistics Director",
+            shift: "08:00 - 17:00",
+            avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuDMOPBY4KyjosiRbD5_rq4D4HHDQhJZX_p9mtfXHZp5Q-BqUjZOrxsg-8SJDA9YCUKqWQS1QKOzIVDWvuWm1pkhjU77UXKewoAVq6A-Kvi2I7MSrNLOtuYZD-bYuWXlqgKzKkrujqBBglJhpFkXU2CvQlz_RVvurQ5-2VvuSscAe9wi85WVtHYcFE3AE-8LqBZC-GPXpMJC4w8NhtGBiNr9GdUsK7nvzgWkzPVXGV6o5tre-gYBrqYRRmH3ppBoCESnxjeCRmbajWQ"
+          };
+        }
+
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("activeUser", JSON.stringify(activeUser));
+        window.location.href = "./pages/home.html";
+      });
+    });
+  </script>
+</body>
+
+</html>

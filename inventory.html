@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Medical City Portal | Clinical Inventory Control</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body class="bg-background text-on-surface">
+
+  <!-- Unified Navigation Wrappers -->
+  <div id="portal-header"></div>
+  <div class="flex">
+    <aside id="portal-sidebar"></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:ml-72 p-container-padding mt-16 pb-16 min-h-screen">
+      
+      <!-- Page Header -->
+      <section class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-metric-lg font-metric-lg text-on-surface mb-1">Clinical Inventory Control</h2>
+          <p class="text-body-md font-body-md text-on-surface-variant">Real-time telemetry tracking medical hardware volumes, stock levels, and logistics dispatch status.</p>
+        </div>
+        <div class="relative w-full max-w-xs">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+          <input id="portal-search-trigger" class="w-full bg-surface-container border border-outline-variant/30 rounded-lg py-2 pl-9 pr-3 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Search sku, equipment name..." type="text"/>
+        </div>
+      </section>
+
+      <!-- Warehouse KPIs -->
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-card-gap mb-8">
+        <div class="glass-card rounded-xl p-5 overflow-hidden">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">TOTAL SKU COUNT</p>
+          <h3 class="font-metric-lg text-metric-lg text-on-surface">14,282</h3>
+          <div class="mt-4 flex items-end gap-1.5 text-primary text-[11px]">
+            <span class="material-symbols-outlined text-[16px]">trending_up</span>
+            <span class="font-bold">+2.4% from last month</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 overflow-hidden">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">STOCK-OUT RISKS</p>
+          <h3 class="font-metric-lg text-metric-lg text-secondary">12 Items</h3>
+          <div class="mt-4 flex items-end gap-1.5 text-secondary text-[11px]">
+            <span class="material-symbols-outlined text-[16px]">priority_high</span>
+            <span class="font-bold">Requires replenishment</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 overflow-hidden">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">INCOMING SHIPMENTS</p>
+          <h3 class="font-metric-lg text-metric-lg text-tertiary">48 Ships</h3>
+          <div class="mt-4 flex items-end gap-1.5 text-tertiary text-[11px]">
+            <span class="material-symbols-outlined text-[16px]">schedule</span>
+            <span class="font-bold">8 arriving today at Zone A</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 overflow-hidden">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">STORAGE CAPACITY</p>
+          <h3 class="font-metric-lg text-metric-lg text-on-surface">84.2%</h3>
+          <div class="mt-4 w-full bg-surface-variant/30 h-1.5 rounded-full overflow-hidden">
+            <div class="bg-primary h-full" style="width: 84.2%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inventory Core and Courier tracker split -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-card-gap">
+        <div class="xl:col-span-2 space-y-6">
+          
+          <!-- Inventory Table -->
+          <div class="glass-card rounded-xl overflow-hidden">
+            <div class="px-6 py-4 flex items-center justify-between border-b border-outline-variant/10">
+              <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">analytics</span>
+                <span>Critical Inventory Control</span>
+              </h2>
+              <div class="flex gap-2">
+                <a href="reports.html" class="px-3 py-1.5 text-[11px] font-bold bg-surface-container-high text-primary rounded-lg border border-outline-variant/20 hover:border-primary transition-colors flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">file_download</span> Export Logs
+                </a>
+              </div>
+            </div>
+            <div class="overflow-x-auto custom-scrollbar">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low/50">
+                  <tr class="font-label-caps text-[11px] text-on-surface-variant opacity-60">
+                    <th class="px-6 py-4">EQUIPMENT & SKU</th>
+                    <th class="px-6 py-4">CATEGORY</th>
+                    <th class="px-6 py-4">LOCATION</th>
+                    <th class="px-6 py-4">STOCK LEVEL</th>
+                    <th class="px-6 py-4">STATUS</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/10 text-xs">
+                  
+                  <tr class="hover:bg-surface-variant/20 transition-colors group">
+                    <td class="px-6 py-4">
+                      <div>
+                        <p class="font-body-md text-on-surface font-semibold">Ventilator X1 (Plus)</p>
+                        <p class="text-[10px] text-on-surface-variant opacity-60 tracking-widest">SKU: VL-2024-X1P</p>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="px-2 py-1 bg-primary/5 text-primary border border-primary/20 rounded uppercase font-semibold">Life Support</span>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[16px] text-on-surface-variant">location_on</span>
+                        <span class="text-on-surface">Zone A - Floor 2</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="w-32">
+                        <div class="flex justify-between text-[10px] mb-1 text-on-surface-variant">
+                          <span>14/20 Units</span>
+                          <span>70%</span>
+                        </div>
+                        <div class="h-1 bg-surface-variant/30 rounded-full overflow-hidden">
+                          <div class="bg-primary h-full stock-bar" style="width: 70%"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="text-primary text-[12px] font-bold status-pulse">In Stock</span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-variant/20 transition-colors group">
+                    <td class="px-6 py-4">
+                      <div>
+                        <p class="font-body-md text-on-surface font-semibold">Portable Ultrasound Z9</p>
+                        <p class="text-[10px] text-on-surface-variant opacity-60 tracking-widest">SKU: US-2024-Z90</p>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="px-2 py-1 bg-tertiary-container/10 text-tertiary-container border border-tertiary-container/20 rounded uppercase font-semibold">Imaging</span>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[16px] text-on-surface-variant">location_on</span>
+                        <span class="text-on-surface">Zone C - Storage</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="w-32">
+                        <div class="flex justify-between text-[10px] mb-1 text-on-surface-variant">
+                          <span>3/25 Units</span>
+                          <span>12%</span>
+                        </div>
+                        <div class="h-1 bg-surface-variant/30 rounded-full overflow-hidden">
+                          <div class="bg-secondary h-full stock-bar" style="width: 12%"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="text-secondary text-[12px] font-bold status-pulse">Low Stock</span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-variant/20 transition-colors group">
+                    <td class="px-6 py-4">
+                      <div>
+                        <p class="font-body-md text-on-surface font-semibold">Automated Defibrillator</p>
+                        <p class="text-[10px] text-on-surface-variant opacity-60 tracking-widest">SKU: AD-2024-DF1</p>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="px-2 py-1 bg-primary/5 text-primary border border-primary/20 rounded uppercase font-semibold">Emergency</span>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[16px] text-on-surface-variant">location_on</span>
+                        <span class="text-on-surface">Zone B - Floor 1</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="w-32">
+                        <div class="flex justify-between text-[10px] mb-1 text-on-surface-variant">
+                          <span>0/15 Units</span>
+                          <span>0%</span>
+                        </div>
+                        <div class="h-1 bg-surface-variant/30 rounded-full overflow-hidden">
+                          <div class="bg-error h-full" style="width: 0%"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="text-error text-[12px] font-bold opacity-80 uppercase tracking-tight">Out of Stock</span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-variant/20 transition-colors group">
+                    <td class="px-6 py-4">
+                      <div>
+                        <p class="font-body-md text-on-surface font-semibold">IV Infusion Pump v3</p>
+                        <p class="text-[10px] text-on-surface-variant opacity-60 tracking-widest">SKU: IV-2024-V33</p>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="px-2 py-1 bg-outline/10 text-outline border border-outline/20 rounded uppercase font-semibold">Patient Care</span>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[16px] text-on-surface-variant">location_on</span>
+                        <span class="text-on-surface">Zone A - Floor 4</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="w-32">
+                        <div class="flex justify-between text-[10px] mb-1 text-on-surface-variant">
+                          <span>82/100 Units</span>
+                          <span>82%</span>
+                        </div>
+                        <div class="h-1 bg-surface-variant/30 rounded-full overflow-hidden">
+                          <div class="bg-primary h-full stock-bar" style="width: 82%"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="text-primary text-[12px] font-bold status-pulse">In Stock</span>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Advanced Logistics Search -->
+          <div class="glass-card rounded-xl p-6">
+            <h3 class="font-headline-sm text-headline-sm text-on-surface mb-6">Advanced Logistics Search</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+              <div class="space-y-2">
+                <label class="font-label-caps text-on-surface-variant opacity-60">Category</label>
+                <select class="w-full bg-surface-variant/30 border-outline-variant/20 rounded-lg text-on-surface focus:ring-primary focus:border-primary py-2 px-3">
+                  <option>All Equipment</option>
+                  <option>Life Support</option>
+                  <option>Emergency Care</option>
+                  <option>Diagnostic Tools</option>
+                </select>
+              </div>
+              <div class="space-y-2">
+                <label class="font-label-caps text-on-surface-variant opacity-60">Warehouse Zone</label>
+                <select class="w-full bg-surface-variant/30 border-outline-variant/20 rounded-lg text-on-surface focus:ring-primary focus:border-primary py-2 px-3">
+                  <option>Global View</option>
+                  <option>Zone A (Main)</option>
+                  <option>Zone B (Secondary)</option>
+                  <option>Zone C (Cold Storage)</option>
+                </select>
+              </div>
+              <div class="space-y-2">
+                <label class="font-label-caps text-on-surface-variant opacity-60">Stock Threshold</label>
+                <input class="w-full accent-primary mt-3" type="range"/>
+              </div>
+              <div class="flex items-end">
+                <button class="w-full py-2 bg-surface-container-highest text-primary font-bold border border-primary/30 rounded-lg hover:bg-primary hover:text-on-primary transition-all">
+                  Refine Results
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Live Courier Tracker & Map -->
+        <div class="space-y-6">
+          <div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+                <span class="material-symbols-outlined text-tertiary">local_shipping</span>
+                <span>Live Tracker</span>
+              </h2>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+                <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Active Ops</span>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <!-- Courier 1 -->
+              <div class="p-4 rounded-xl bg-surface-variant/20 border border-outline-variant/10 space-y-4">
+                <div class="flex justify-between items-start text-xs">
+                  <div>
+                    <a href="operations.html" class="font-label-caps text-primary font-bold hover:underline">#ORD-SA-9281</a>
+                    <a href="customers.html" class="font-headline-sm text-on-surface text-[14px] mt-1 block hover:underline">Gauteng General Hospital</a>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-on-surface-variant">ETA</p>
+                    <p class="font-semibold text-on-surface">14:30 PM</p>
+                  </div>
+                </div>
+                <div class="relative pt-6">
+                  <div class="absolute top-1 left-0 w-full h-[2px] bg-surface-variant/50"></div>
+                  <div class="absolute top-1 left-0 w-[75%] h-[2px] bg-primary shadow-[0_0_8px_rgba(87,241,219,0.5)]"></div>
+                  <div class="flex justify-between items-center text-[9px] font-label-caps text-on-surface-variant uppercase tracking-tighter">
+                    <div class="flex flex-col items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Disp.</span></div>
+                    <div class="flex flex-col items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Transit</span></div>
+                    <div class="flex flex-col items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Near</span></div>
+                    <div class="flex flex-col items-center gap-2 opacity-30"><span class="w-2 h-2 rounded-full bg-outline"></span><span>Deliv.</span></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 mt-4 pt-4 border-t border-outline-variant/10 text-xs">
+                  <img class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR10JNC-mu0zNz54G4k4TPLygDrASXpgJhQji510RMSpjlJisawIzCDmdtPK9vq2QSYcVYYKbjdyv8RRGFY8gYjRFz4B-EVMRK9OezZFwLQ7KGDDM-l_KwhAFD2ErbMKlCDxiLzmfilk-eHkurKrnwvAEGztQ95QrfsGHw_WJwtmCTdr8eYPcR77rsPCE7PkFhxL6mt7IlqQ1SqjDdRLT7bNmL12Mx7IDqcDEoua3uRozpjOkFDpbz7vr7xQzyD9yF6ugRgXnzJLk" alt="Courier"/>
+                  <div class="flex-1">
+                    <p class="font-bold text-on-surface">Sipho Mkhize</p>
+                    <p class="text-[10px] text-on-surface-variant">Lead Courier • Mobile En Route</p>
+                  </div>
+                  <a href="agent-monitoring.html" class="material-symbols-outlined text-primary text-[20px] hover:scale-110 transition-transform">call</a>
+                </div>
+              </div>
+
+              <!-- Courier 2 -->
+              <div class="p-4 rounded-xl bg-surface-variant/10 border border-outline-variant/10 space-y-4 opacity-80">
+                <div class="flex justify-between items-start text-xs">
+                  <div>
+                    <a href="operations.html" class="font-label-caps text-tertiary font-bold hover:underline">#ORD-CT-4412</a>
+                    <a href="customers.html" class="font-headline-sm text-on-surface text-[14px] mt-1 block hover:underline">Cape Town Medi-Clinic</a>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-on-surface-variant">ETA</p>
+                    <p class="font-semibold text-on-surface">16:15 PM</p>
+                  </div>
+                </div>
+                <div class="relative pt-6">
+                  <div class="absolute top-1 left-0 w-full h-[2px] bg-surface-variant/50"></div>
+                  <div class="absolute top-1 left-0 w-[30%] h-[2px] bg-tertiary"></div>
+                  <div class="flex justify-between items-center text-[9px] font-label-caps text-on-surface-variant uppercase tracking-tighter">
+                    <div class="flex flex-col items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span>Disp.</span></div>
+                    <div class="flex flex-col items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span>Transit</span></div>
+                    <div class="flex flex-col items-center gap-2 opacity-30"><span class="w-2 h-2 rounded-full bg-outline"></span><span>Near</span></div>
+                    <div class="flex flex-col items-center gap-2 opacity-30"><span class="w-2 h-2 rounded-full bg-outline"></span><span>Deliv.</span></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 mt-4 pt-4 border-t border-outline-variant/10 text-xs">
+                  <img class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe00kxNS-4bC9NHneULjwXaGo0ppIVLAf-qYDHL-OT54UqmAxS1c6H_kkMRpTFJuGDK30f3S3vDsnkQ4CC7u-Vgg1MQ-XJWIhmEVhfF2B5ea5uKDRL5sPO01qK2Z0Db_5zdMgn1mwUzNYEsu-Jg_6V7w8Jr2X9NevJPPAoN5IRnRuapK6vkCNkXSQnKjYH43N_Zca2ZzNJnkKvlYS1i6h8CkjDJCN4Av66BvogOx7chAdpqj5Zm8-5qv6X84UcM6jGIYKXMg2iZtA" alt="Courier"/>
+                  <div class="flex-1">
+                    <p class="font-bold text-on-surface">Elena van Wyk</p>
+                    <p class="text-[10px] text-on-surface-variant">Logistics Agent • In Transit</p>
+                  </div>
+                  <a href="agent-monitoring.html" class="material-symbols-outlined text-primary text-[20px] hover:scale-110 transition-transform">chat</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Map Visual Telemetry -->
+            <div class="relative h-44 rounded-xl overflow-hidden border border-outline-variant/10 mt-6">
+              <div class="absolute inset-0 bg-[#060e20] flex items-center justify-center">
+                <div class="absolute inset-0 opacity-40" style="background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 16px 16px;"></div>
+                <div class="z-10 text-center">
+                  <span class="material-symbols-outlined text-primary text-3xl mb-1 animate-bounce">map</span>
+                  <p class="text-on-surface-variant font-label-caps text-[9px] tracking-widest">Real-time Telemetry Active</p>
+                </div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 bg-primary/10 rounded-full animate-ping opacity-20"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="lg:ml-72 bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center text-xs text-on-surface-variant">
+    <p>© 2026 Medical City Portal. All Rights Reserved.</p>
+    <div class="flex gap-4">
+      <span class="status-pulse text-primary font-semibold">Node active: Johannesburg Hub</span>
+    </div>
+  </footer>
+
+</body>
+</html>

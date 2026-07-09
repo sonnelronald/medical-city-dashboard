@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>City Medical Portal | High-Volume Surge Mitigation</title>
+  <meta name="description" content="City Medical Portal — High-volume call surge mitigation and operations command center."/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body class="bg-background text-on-surface">
+
+  <!-- Unified Navigation Wrappers -->
+  <div id="portal-header"></div>
+  <div class="flex">
+    <aside id="portal-sidebar"></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:ml-72 p-container-padding mt-16 pb-16 min-h-screen">
+      
+      <!-- Surge Alert Banner -->
+      <div class="w-full surge-pulse bg-secondary/90 backdrop-blur-md rounded-xl px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4 border border-secondary/20 shadow-xl shadow-secondary/10 mb-6">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+            <span class="material-symbols-outlined text-white text-2xl">warning</span>
+          </div>
+          <div class="text-xs">
+            <h2 class="font-headline-sm text-sm text-white font-bold uppercase">ALERT: Call Volume Exceeds Capacity (+42% spike detected)</h2>
+            <p class="text-white/80">System threshold breached at 09:42 UTC. Mitigation protocols suggested below.</p>
+          </div>
+        </div>
+        <a href="notifications.html" class="bg-white text-secondary px-6 py-2.5 rounded-lg font-bold font-label-caps text-xs tracking-tight hover:bg-on-secondary-fixed transition-colors shadow-lg active:scale-95 whitespace-nowrap">
+          Acknowledge & Notify
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-card-gap mb-6">
+        <!-- Call Volume Trend Graph -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-6 relative overflow-hidden">
+          <div class="flex justify-between items-start mb-6">
+            <div>
+              <p class="font-label-caps text-label-caps text-outline uppercase">Live Performance</p>
+              <h3 class="font-headline-md text-headline-md text-on-surface">Call Volume Trend</h3>
+            </div>
+            <div class="flex gap-2">
+              <span class="flex items-center gap-1 text-secondary font-bold font-label-caps bg-secondary/10 px-3 py-1 rounded-full text-xs">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span> CRITICAL SPIKE
+              </span>
+            </div>
+          </div>
+          <div class="h-64 w-full relative">
+            <svg class="w-full h-full" viewBox="0 0 800 240">
+              <defs>
+                <linearGradient id="gradient-line" x1="0%" x2="0%" y1="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:rgb(239, 68, 68);stop-opacity:0.4"></stop>
+                  <stop offset="100%" style="stop-color:rgb(239, 68, 68);stop-opacity:0"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Chart line -->
+              <path class="animated-line-path" d="M 0 180 Q 50 170 100 175 T 200 160 T 300 165 T 400 150 T 500 155 T 600 120 T 650 60 L 700 20 L 800 10" fill="none" stroke="#5bb8f5" stroke-width="3"></path>
+              <path d="M 600 120 L 650 60 L 700 20 L 800 10" fill="none" stroke="#ef4444" stroke-linecap="round" stroke-width="4"></path>
+              <path d="M 0 180 Q 50 170 100 175 T 200 160 T 300 165 T 400 150 T 500 155 T 600 120 L 650 60 L 700 20 L 800 10 L 800 240 L 0 240 Z" fill="url(#gradient-line)"></path>
+              <circle cx="700" cy="20" fill="#ef4444" r="6">
+                <animate attributeName="r" dur="1.5s" repeatCount="indefinite" values="6;9;6"></animate>
+                <animate attributeName="opacity" dur="1.5s" repeatCount="indefinite" values="1;0.5;1"></animate>
+              </circle>
+            </svg>
+            <div class="absolute bottom-0 left-0 w-full flex justify-between text-[10px] text-outline font-label-caps mt-4">
+              <span>09:00</span>
+              <span>09:15</span>
+              <span>09:30</span>
+              <span>09:45</span>
+              <span class="text-secondary font-bold">NOW (10:00)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mitigation Panel -->
+        <div class="flex flex-col gap-card-gap">
+          <div class="glass-card rounded-2xl p-6 flex-1">
+            <div class="flex items-center gap-2 mb-6">
+              <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">psychology</span>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Mitigating Measures <span class="text-primary text-xs ml-1">(AI-Recommended)</span></h3>
+            </div>
+            <div class="space-y-6 text-xs">
+              
+              <div class="flex flex-col gap-3 group">
+                <div class="flex justify-between items-center">
+                  <span class="font-label-caps text-on-surface font-semibold">Activate Overflow Routing</span>
+                  <label class="relative inline-flex items-center cursor-pointer">
+                    <input class="sr-only peer" type="checkbox"/>
+                    <div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+                <p class="text-on-surface-variant leading-relaxed">Reroutes non-critical supply inquiries to regional support nodes.</p>
+              </div>
+
+              <div class="flex flex-col gap-3 group">
+                <div class="flex justify-between items-center">
+                  <span class="font-label-caps text-on-surface font-semibold">Deploy Automated IVR Triage</span>
+                  <label class="relative inline-flex items-center cursor-pointer">
+                    <input checked class="sr-only peer" type="checkbox"/>
+                    <div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+                <p class="text-on-surface-variant leading-relaxed">Prioritizes Life-Support and Surgical Imaging inquiries.</p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Supervisor live contact feed -->
+          <div class="glass-card rounded-2xl p-4 flex items-center justify-between border-l-4 border-primary">
+            <div class="flex items-center gap-3">
+              <div class="relative">
+                <img class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhexmxt0U0gYrNgmm56pYbbr9LGxfAXrECPEtAP7rkOOnX870mV19AwuqeGGy-5aHFpZWfIxXBZrshLBesLPrYs02pqq8F0e6LclMw_cWJsVv2zlOgoGa-20RiVJOn9on1KMKNmaxRdCjaT4atgTw6N5-U7qTa50pbyQzOb5twO8YqVBbNjWhmFcgpi_8ppZWiIpZ5xHyeqkKP7gBsvXaWO3gJaf-TrkKF1IdNEk3sXMW3kl4omE2sfR60Y4b_c7cKY-_B_HuByxI" alt="Supervisor"/>
+                <div class="absolute bottom-0 right-0 w-3 h-3 bg-primary rounded-full border-2 border-surface shadow-sm"></div>
+              </div>
+              <div class="text-xs">
+                <p class="font-label-caps text-outline uppercase tracking-wider">Supervisor</p>
+                <p class="font-body-md text-on-surface font-bold">Sarah Jenkins</p>
+              </div>
+            </div>
+            <div class="text-right text-xs">
+              <div class="inline-flex items-center gap-1 bg-primary/20 px-2 py-0.5 rounded mb-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+                <span class="text-[10px] font-bold text-primary">NOTIFIED</span>
+              </div>
+              <p class="font-label-caps text-primary tracking-widest font-bold">EN ROUTE</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Metrics Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-card-gap mb-8">
+        <div class="glass-card rounded-xl p-5 group hover:border-primary/30 transition-all cursor-pointer">
+          <p class="text-outline text-xs font-label-caps uppercase mb-1">Queue Size</p>
+          <div class="flex items-end justify-between">
+            <span class="font-metric-lg text-metric-lg text-on-surface">142</span>
+            <span class="text-secondary font-bold text-sm">+89 vs avg</span>
+          </div>
+          <div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+            <div class="h-full bg-secondary w-[85%]"></div>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-5 group hover:border-primary/30 transition-all cursor-pointer">
+          <p class="text-outline text-xs font-label-caps uppercase mb-1">Wait Time (Avg)</p>
+          <div class="flex items-end justify-between">
+            <span class="font-metric-lg text-metric-lg text-on-surface">04:12 <span class="text-sm font-normal text-outline">min</span></span>
+            <span class="text-secondary font-bold text-sm">CRITICAL</span>
+          </div>
+          <div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+            <div class="h-full bg-secondary w-[72%]"></div>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-5 group hover:border-primary/30 transition-all cursor-pointer">
+          <p class="text-outline text-xs font-label-caps uppercase mb-1">Agents Active</p>
+          <div class="flex items-end justify-between">
+            <span class="font-metric-lg text-metric-lg text-on-surface">24/28</span>
+            <span class="text-primary font-bold text-sm">86% UTIL</span>
+          </div>
+          <div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+            <div class="h-full bg-primary w-[86%]"></div>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-5 group hover:border-primary/30 transition-all cursor-pointer">
+          <p class="text-outline text-xs font-label-caps uppercase mb-1">Resolved (H)</p>
+          <div class="flex items-end justify-between">
+            <span class="font-metric-lg text-metric-lg text-on-surface">88</span>
+            <span class="text-primary font-bold text-sm">ON TRACK</span>
+          </div>
+          <div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+            <div class="h-full bg-primary w-[65%]"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="lg:ml-72 bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center text-xs text-on-surface-variant">
+    <p>© 2026 City Medical Portal. All Rights Reserved.</p>
+    <div class="flex gap-4">
+      <span class="status-pulse text-primary font-semibold">Node active: Johannesburg Hub</span>
+    </div>
+  </footer>
+
+</body>
+</html>

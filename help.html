@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>City Medical Portal | Technical Spec Sheets</title>
+  <meta name="description" content="City Medical Portal — Access detailed handling protocols and technical specifications for critical medical hardware."/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body class="bg-background text-on-surface">
+
+  <!-- Unified Navigation Wrappers -->
+  <div id="portal-header"></div>
+  <div class="flex">
+    <aside id="portal-sidebar"></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:ml-72 p-container-padding mt-16 pb-16 min-h-screen">
+      
+      <div class="flex flex-col xl:flex-row gap-card-gap">
+        
+        <!-- Local Category Filters Aside (Page internal, separate from nav) -->
+        <aside class="w-full xl:w-64 flex flex-col gap-6 h-fit">
+          <div>
+            <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 flex items-center justify-between text-[11px] font-bold">
+              <span>EQUIPMENT CATEGORIES</span>
+              <span class="material-symbols-outlined text-sm">filter_list</span>
+            </h3>
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-high/40 border border-outline-variant/10 cursor-pointer group">
+                <input checked class="rounded border-outline-variant bg-transparent text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+                <span class="font-semibold text-on-surface group-hover:text-primary transition-colors">Imaging Systems</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-high/40 border border-outline-variant/10 cursor-pointer group">
+                <input class="rounded border-outline-variant bg-transparent text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+                <span class="font-semibold text-on-surface group-hover:text-primary transition-colors">Surgical Robotics</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-high/40 border border-outline-variant/10 cursor-pointer group">
+                <input checked class="rounded border-outline-variant bg-transparent text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+                <span class="font-semibold text-on-surface group-hover:text-primary transition-colors">Life Support</span>
+              </label>
+            </div>
+          </div>
+          
+          <div class="p-4 rounded-xl border border-secondary-container bg-secondary-container/10 flex flex-col gap-3 text-xs">
+            <div class="flex items-center gap-2 text-secondary font-bold">
+              <span class="material-symbols-outlined">warning</span>
+              <span class="font-label-caps">MAINTENANCE ALERT</span>
+            </div>
+            <p class="text-on-surface-variant leading-relaxed">3 High-Priority life support units are currently due for recalibration in Sector 4.</p>
+            <a href="notifications.html" class="font-bold text-secondary underline underline-offset-4 text-left">View Alerts Log</a>
+          </div>
+        </aside>
+
+        <!-- Searchable specs grid -->
+        <section class="flex-grow">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 class="text-headline-md font-bold text-on-surface text-lg">Technical Spec Sheets</h2>
+              <p class="text-xs text-on-surface-variant mt-1">Access detailed handling protocols and technical specifications for critical medical hardware.</p>
+            </div>
+            <div class="relative w-full max-w-xs">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+              <input id="portal-search-trigger" class="w-full bg-surface-container border border-outline-variant/30 rounded-lg py-2 pl-9 pr-3 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Search spec file name..." type="text"/>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-card-gap">
+            
+            <!-- CT Neuro Scanner -->
+            <article class="glass-card rounded-xl overflow-hidden flex flex-col group">
+              <div class="h-44 relative">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF9EGjvQmqUrVsBLoY_KJjW8sRbAwGlym--x4g3zwdhpLUqcvL1Qs1YeeJ9Mym7iT0oqSeTdG1BPqw_dvxIDByBgUbuuxoQdt00H2iyKrP-Yd0YjlR4dd8XLAf26vjJNMwx5Tfs8c7bv1i39fMSlBAS-eqcb_gZfm6PT59IEqvQWrFZrh2z1pQS9CP_dqXapFKiH90XhGH9YumlyppS4zj9iV9Ps9vGirZPX20UyMkeNG7t0kJXB7QUygO_MIoMTS4bO1GJeYDYaA" alt="CT Scanner"/>
+                <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-error-container/80 backdrop-blur-md text-error text-[9px] font-bold flex items-center gap-1">
+                  <div class="w-1 h-1 rounded-full bg-error animate-pulse"></div> CRITICAL
+                </div>
+              </div>
+              <div class="p-4 flex-grow flex flex-col justify-between text-xs">
+                <div>
+                  <h4 class="font-headline-sm text-sm text-primary mb-1 font-bold">CT-900 Neuro Scanner</h4>
+                  <p class="text-on-surface-variant leading-relaxed">Precision imaging for rapid neurological trauma assessment. Requires specialized power sequence.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-outline-variant/10">
+                  <div class="flex justify-between items-center text-[10px] mb-3">
+                    <span class="text-on-surface-variant">Profile:</span>
+                    <span class="font-bold text-on-surface">Bio-Hazard / Heavy</span>
+                  </div>
+                  <button class="w-full bg-surface-container-high hover:bg-surface-bright border border-outline-variant/30 text-primary py-2 rounded-lg font-semibold flex items-center justify-center gap-2 transition-all">
+                    <span class="material-symbols-outlined text-[16px]">download</span> Download Technical Sheet
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- OxyGen Concentration -->
+            <article class="glass-card rounded-xl overflow-hidden flex flex-col group">
+              <div class="h-44 relative">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoEtv2_wUwZOKgYfmd5Lyu8XTRHzCrfl1lezxsXWtLqI1VpQJOcZIxdUemrzemn92B9QAryZp6me-aXv_qRS18NBzAYH14L2lSTZGdTfsIEhZglyLES11yo-dtgAvxRFQ8rePl0VoA-wHi9YCNIQD8QgEZLqdAWP3cSEZR84lp1ZTRGtcTiAKw4vC6QRXM1trssSbaMrk_0Z6DaoVhujaFU4MdeUB7B90sGDTMDHAhF7N-7rFMZQi0O6zT7NRcxmQwebio6PUYjng" alt="Concentrator"/>
+                <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-primary-container/80 backdrop-blur-md text-on-primary-container text-[9px] font-bold">
+                  STABLE
+                </div>
+              </div>
+              <div class="p-4 flex-grow flex flex-col justify-between text-xs">
+                <div>
+                  <h4 class="font-headline-sm text-sm text-primary mb-1 font-bold">OxyGen V4 Portable</h4>
+                  <p class="text-on-surface-variant leading-relaxed">Next-gen oxygen concentration for mobile emergency units. 12-hour battery life with rapid swap.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-outline-variant/10">
+                  <div class="flex justify-between items-center text-[10px] mb-3">
+                    <span class="text-on-surface-variant">Profile:</span>
+                    <span class="font-bold text-on-surface">Standard Medical</span>
+                  </div>
+                  <button class="w-full bg-surface-container-high hover:bg-surface-bright border border-outline-variant/30 text-primary py-2 rounded-lg font-semibold flex items-center justify-center gap-2 transition-all">
+                    <span class="material-symbols-outlined text-[16px]">download</span> Download Technical Sheet
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Surgical Arm robotics -->
+            <article class="glass-card rounded-xl overflow-hidden flex flex-col group">
+              <div class="h-44 relative">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpI5ST-S6C6r-AlKD97qCmdI8hP36kNTfgxe6D22k1dEV55ttoXl14G59fNa7ai26A83b7MUnaqk0PRpe1SOZ7yDvlwPq7XuzZPJBBuNBWUtEBlOXES8bCI6Nl1ed2xUeAhFLqD3Mh28dNjpDYBcD0MG9W20NUbgooDzmE3Ds3NMiGXYS1iWw1Sd9WzzGpnq3hGxu4UEGJgz-ypcSFw2ZLBTMTtz-rW-K5f32Gx4MXTnmiQ2m52JF0mzP-4v8_T34YeOmdoKoGoh4" alt="Robotic Arm"/>
+                <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-tertiary-container/80 backdrop-blur-md text-on-tertiary-container text-[9px] font-bold">
+                  SENSITIVE
+                </div>
+              </div>
+              <div class="p-4 flex-grow flex flex-col justify-between text-xs">
+                <div>
+                  <h4 class="font-headline-sm text-sm text-primary mb-1 font-bold">Apex-Surgical Robot</h4>
+                  <p class="text-on-surface-variant leading-relaxed">Precision surgical assistant with haptic feedback loops. Sensitive to electrostatic discharge.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-outline-variant/10">
+                  <div class="flex justify-between items-center text-[10px] mb-3">
+                    <span class="text-on-surface-variant">Profile:</span>
+                    <span class="font-bold text-on-surface">Fragile / Precision</span>
+                  </div>
+                  <button class="w-full bg-surface-container-high hover:bg-surface-bright border border-outline-variant/30 text-primary py-2 rounded-lg font-semibold flex items-center justify-center gap-2 transition-all">
+                    <span class="material-symbols-outlined text-[16px]">download</span> Download Technical Sheet
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="lg:ml-72 bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center text-xs text-on-surface-variant">
+    <p>© 2026 City Medical Portal. All Rights Reserved.</p>
+    <div class="flex gap-4">
+      <span class="status-pulse text-primary font-semibold">Node active: Johannesburg Hub</span>
+    </div>
+  </footer>
+
+</body>
+</html>

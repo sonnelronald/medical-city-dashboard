@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Session Terminated | City Medical</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+</head>
+<body class="flex flex-col min-h-screen text-on-surface bg-[#020617] overflow-hidden select-none relative">
+
+  <!-- Subtle Grid Overlay -->
+  <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#fff 0.5px, transparent 0.5px); background-size: 32px 32px; pointer-events: none;"></div>
+  
+  <main class="relative z-20 flex-grow flex items-center justify-center p-gutter">
+    <div class="w-full max-w-2xl floating">
+      
+      <!-- Central Glass Card -->
+      <div class="glass-panel rounded-3xl p-12 md:p-16 flex flex-col items-center text-center space-y-10 liquid-glass">
+        <!-- Secure Icon with Pulse -->
+        <div class="relative">
+          <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center pulse-glow border border-primary/20 pulse-teal">
+            <span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 1;">
+              shield_with_heart
+            </span>
+          </div>
+          <div class="absolute bottom-1 right-1 w-5 h-5 bg-primary rounded-full border-4 border-surface shadow-[0_0_10px_rgba(91,184,245,0.8)]"></div>
+        </div>
+
+        <!-- Headline & Content -->
+        <div class="space-y-4">
+          <h1 class="font-headline-md text-4xl md:text-5xl font-extrabold tracking-tight text-on-surface">
+            Session Securely <span class="text-primary">Terminated</span>
+          </h1>
+          <p class="font-body-lg text-on-surface-variant max-w-md mx-auto leading-relaxed">
+            Your operational data has been synced and encrypted for the <span class="text-primary/80 font-medium">2026 City Medical Equipment Logistics</span> cycle.
+          </p>
+        </div>
+
+        <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-outline-variant/50 to-transparent"></div>
+
+        <!-- Return to Login Button -->
+        <a id="return-btn" class="group relative flex items-center justify-center px-10 py-5 bg-primary rounded-full text-surface font-headline-sm font-bold transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(91,184,245,0.3)] hover:shadow-[0_0_35px_rgba(91,184,245,0.5)]" href="../login.html">
+          <span>Return to Terminal</span>
+          <span class="material-symbols-outlined ml-3 transform group-hover:translate-x-1 transition-transform">
+            chevron_right
+          </span>
+        </a>
+
+        <!-- Secondary Info -->
+        <div class="flex items-center space-x-6 pt-4 text-xs">
+          <div class="flex flex-col items-center">
+            <span class="text-[10px] font-label-caps uppercase tracking-widest text-on-surface-variant/60 mb-1">Status</span>
+            <div class="flex items-center space-x-2 bg-surface-container-low/50 px-3 py-1 rounded-full border border-outline-variant/30">
+              <div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+              <span class="text-[11px] font-label-sm text-primary">ENCRYPTED</span>
+            </div>
+          </div>
+          <div class="w-[1px] h-8 bg-outline-variant/20"></div>
+          <div class="flex flex-col items-center">
+            <span class="text-[10px] font-label-caps uppercase tracking-widest text-on-surface-variant/60 mb-1">Station</span>
+            <span class="text-[11px] font-label-sm text-on-surface/80">NODE_0842_MC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="relative z-20 w-full px-gutter py-8 bg-surface/40 backdrop-blur-md border-t border-outline-variant/10 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+      <div class="flex items-center space-x-4">
+        <span class="font-headline-sm text-headline-sm font-black text-primary tracking-tighter">City Medical</span>
+        <span class="w-[1px] h-4 bg-outline-variant/30"></span>
+        <p class="font-label-sm text-label-sm text-on-surface-variant">
+          © 2026 City Medical Operations. <span class="hidden sm:inline">Secure Session Terminated.</span>
+        </p>
+      </div>
+      <nav class="flex items-center space-x-8">
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Privacy</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200 flex items-center" href="#">
+          <span class="w-2 h-2 rounded-full bg-primary mr-2"></span> Status
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Clear logged in session state
+      localStorage.removeItem("isLoggedIn");
+    });
+  </script>
+
+</body>
+</html>

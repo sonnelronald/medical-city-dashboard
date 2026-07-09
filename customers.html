@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>City Medical Portal | Customer Management</title>
+  <meta name="description" content="City Medical Portal — Central registry of medical facility partners, equipment leases, and account contacts."/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body class="bg-background text-on-surface">
+
+  <!-- Unified Navigation Wrappers -->
+  <div id="portal-header"></div>
+  <div class="flex">
+    <aside id="portal-sidebar"></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:ml-72 p-container-padding mt-16 pb-16 min-h-screen">
+      
+      <!-- Page Header -->
+      <section class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-metric-lg font-metric-lg text-on-surface mb-1">Clinical Partners & Customers</h2>
+          <p class="text-body-md font-body-md text-on-surface-variant">Central registry of medical facilities, active equipment leases, and account contacts.</p>
+        </div>
+        <div class="relative w-full max-w-xs">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+          <input id="portal-search-trigger" class="w-full bg-surface-container border border-outline-variant/30 rounded-lg py-2 pl-9 pr-3 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Filter hospital name..." type="text"/>
+        </div>
+      </section>
+
+      <!-- Customer Overview Metrics -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-card-gap mb-8">
+        <div class="glass-card rounded-xl p-5">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">ACTIVE CLINIC PARTNERS</p>
+          <h3 class="font-metric-lg text-metric-lg text-on-surface">142</h3>
+          <span class="text-[11px] text-primary font-bold">+8 clinical nodes this quarter</span>
+        </div>
+
+        <div class="glass-card rounded-xl p-5">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">LEASED SYSTEMS IN FIELD</p>
+          <h3 class="font-metric-lg text-metric-lg text-on-surface">482 Units</h3>
+          <span class="text-[11px] text-primary font-bold">DaVinci Arms & Ventilators</span>
+        </div>
+
+        <div class="glass-card rounded-xl p-5">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">ORDER SUCCESS RATE</p>
+          <h3 class="font-metric-lg text-metric-lg text-primary">99.2%</h3>
+          <span class="text-[11px] text-primary">On-time logistics deliveries</span>
+        </div>
+
+        <div class="glass-card rounded-xl p-5">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">PENDING PROCUREMENT REQS</p>
+          <h3 class="font-metric-lg text-metric-lg text-secondary">8 Urgent</h3>
+          <span class="text-[11px] text-secondary font-bold">Needs logistics coordinator dispatch</span>
+        </div>
+      </section>
+
+      <!-- Customer Directory List Table -->
+      <section class="glass-card rounded-2xl overflow-hidden">
+        <div class="p-6 border-b border-outline-variant/15 bg-surface-container-high/20 flex justify-between items-center">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">Partner Directory</h3>
+          <button class="px-4 py-2 bg-primary text-surface font-bold text-xs rounded-lg active:scale-95 transition-transform">
+            Add New Partner Clinic
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low">
+              <tr class="font-label-caps text-[11px] text-on-surface-variant border-b border-outline-variant/15">
+                <th class="px-6 py-4">Facility Name & Zone</th>
+                <th class="px-6 py-4">Primary Contact</th>
+                <th class="px-6 py-4">Leased Hardware</th>
+                <th class="px-6 py-4">Active Shipments</th>
+                <th class="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="text-xs divide-y divide-outline-variant/10">
+              
+              <tr class="hover:bg-surface-variant/20 transition-colors">
+                <td class="px-6 py-4">
+                  <p class="font-bold text-on-surface text-sm">Gauteng General Hospital</p>
+                  <p class="text-[10px] text-on-surface-variant">Zone A · Floor 2 & 4 Core</p>
+                </td>
+                <td class="px-6 py-4">
+                  <p class="font-semibold text-on-surface">Dr. Sipho Mkhize</p>
+                  <p class="text-[10px] text-on-surface-variant">s.mkhize@gauteng-gen.gov</p>
+                </td>
+                <td class="px-6 py-4">
+                  <p class="font-mono text-primary font-bold">14x Ventilator X1</p>
+                  <p class="text-[10px] text-on-surface-variant">Lease: Active</p>
+                </td>
+                <td class="px-6 py-4">
+                  <a href="inventory.html" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                    1 En Route (#ORD-SA-9281)
+                  </a>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <a href="reports.html" class="p-2 hover:bg-primary/10 text-primary rounded-lg transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">history</span>
+                  </a>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-variant/20 transition-colors">
+                <td class="px-6 py-4">
+                  <p class="font-bold text-on-surface text-sm">Cape Town Medi-Clinic</p>
+                  <p class="text-[10px] text-on-surface-variant">Zone C · Cold chain storage facility</p>
+                </td>
+                <td class="px-6 py-4">
+                  <p class="font-semibold text-on-surface">Elena van Wyk</p>
+                  <p class="text-[10px] text-on-surface-variant">e.vanwyk@mediclinic.co.za</p>
+                </td>
+                <td class="px-6 py-4">
+                  <p class="font-mono text-primary font-bold">8x CT Neuro Scanner</p>
+                  <p class="text-[10px] text-on-surface-variant">Lease: Calibration Due</p>
+                </td>
+                <td class="px-6 py-4">
+                  <a href="inventory.html" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container/10 text-tertiary border border-tertiary/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Processing (#ORD-CT-4412)
+                  </a>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <a href="reports.html" class="p-2 hover:bg-primary/10 text-primary rounded-lg transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">history</span>
+                  </a>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-variant/20 transition-colors">
+                <td class="px-6 py-4">
+                  <p class="font-bold text-on-surface text-sm">Pretoria Trauma Hub</p>
+                  <p class="text-[10px] text-on-surface-variant">Zone B · Emergency Dispatch Unit</p>
+                </td>
+                <td class="px-6 py-4">
+                  <p class="font-semibold text-on-surface">Prof. Sarah Jenkins</p>
+                  <p class="text-[10px] text-on-surface-variant">s.jenkins@pretoria-trauma.org</p>
+                </td>
+                <td class="px-6 py-4">
+                  <p class="font-mono text-primary font-bold">12x PulseGuard Defib</p>
+                  <p class="text-[10px] text-on-surface-variant">Lease: Active</p>
+                </td>
+                <td class="px-6 py-4">
+                  <span class="text-on-surface-variant italic">No pending dispatch</span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <a href="reports.html" class="p-2 hover:bg-primary/10 text-primary rounded-lg transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">history</span>
+                  </a>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="lg:ml-72 bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center text-xs text-on-surface-variant">
+    <p>© 2026 City Medical Portal. All Rights Reserved.</p>
+    <div class="flex gap-4">
+      <span class="status-pulse text-primary font-semibold">Node active: Johannesburg Hub</span>
+    </div>
+  </footer>
+
+</body>
+</html>

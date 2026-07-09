@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>City Medical Portal | Notification Center</title>
+  <meta name="description" content="City Medical Portal — System warnings, hardware alarms, and AI mitigations requiring administrative acknowledgment."/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body class="bg-background text-on-surface">
+
+  <!-- Unified Navigation Wrappers -->
+  <div id="portal-header"></div>
+  <div class="flex">
+    <aside id="portal-sidebar"></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:ml-72 p-container-padding mt-16 pb-16 min-h-screen">
+      
+      <!-- Page Header -->
+      <section class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-metric-lg font-metric-lg text-on-surface mb-1">Notification Center</h2>
+          <p class="text-body-md font-body-md text-on-surface-variant">System warnings, hardware alarms, and AI mitigations requiring administrative acknowledgment.</p>
+        </div>
+        <button id="ack-all-btn" class="px-4 py-2 border border-outline-variant/30 hover:border-primary/50 text-primary font-bold text-xs rounded-lg active:scale-95 transition-transform flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">done_all</span>
+          <span>Acknowledge All</span>
+        </button>
+      </section>
+
+      <!-- Alert log items list -->
+      <section class="space-y-4">
+        
+        <!-- Alert 1 -->
+        <div class="glass-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-secondary/80 alert-row" data-id="alert-1">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-secondary/15 flex items-center justify-center text-secondary">
+              <span class="material-symbols-outlined text-2xl animate-pulse">emergency</span>
+            </div>
+            <div class="text-xs">
+              <h3 class="font-headline-sm text-sm text-on-surface font-bold">Call Volume Spiked (+42% spike detected)</h3>
+              <p class="text-on-surface-variant mt-1">System queue threshold breached at Johannesburg hub. Mitigation routing recommended.</p>
+              <div class="flex items-center gap-4 mt-2 font-mono text-[10px] text-outline">
+                <span>Time: 09:42 UTC</span>
+                <span>Category: Operations Surge</span>
+              </div>
+            </div>
+          </div>
+          <button class="px-4 py-2 bg-secondary-container/20 border border-secondary-container/30 hover:bg-secondary/15 text-secondary font-bold rounded-lg text-xs transition-colors ack-btn">
+            Acknowledge Alert
+          </button>
+        </div>
+
+        <!-- Alert 2 -->
+        <div class="glass-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-tertiary-container alert-row" data-id="alert-2">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-tertiary/15 flex items-center justify-center text-tertiary">
+              <span class="material-symbols-outlined text-2xl">inventory</span>
+            </div>
+            <div class="text-xs">
+              <h3 class="font-headline-sm text-sm text-on-surface font-bold">Defibrillators Out of Stock</h3>
+              <p class="text-on-surface-variant mt-1">Active inventory count hit 0 units at Sector 2 storage warehouse.</p>
+              <div class="flex items-center gap-4 mt-2 font-mono text-[10px] text-outline">
+                <span>Time: 08:15 UTC</span>
+                <span>Category: Stock Control</span>
+              </div>
+            </div>
+          </div>
+          <button class="px-4 py-2 bg-surface-container-high border border-outline-variant/30 hover:border-primary/50 text-primary font-bold rounded-lg text-xs transition-colors ack-btn">
+            Acknowledge Alert
+          </button>
+        </div>
+
+        <!-- Alert 3 -->
+        <div class="glass-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-primary alert-row" data-id="alert-3">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-2xl">verified_user</span>
+            </div>
+            <div class="text-xs">
+              <h3 class="font-headline-sm text-sm text-on-surface font-bold">CT Scanner Maintenance Due</h3>
+              <p class="text-on-surface-variant mt-1">MRI & CT diagnostic scanners at Gauteng General require calibration in 24 hours.</p>
+              <div class="flex items-center gap-4 mt-2 font-mono text-[10px] text-outline">
+                <span>Time: 06:00 UTC</span>
+                <span>Category: Compliance Specs</span>
+              </div>
+            </div>
+          </div>
+          <button class="px-4 py-2 bg-surface-container-high border border-outline-variant/30 hover:border-primary/50 text-primary font-bold rounded-lg text-xs transition-colors ack-btn">
+            Acknowledge Alert
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="lg:ml-72 bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center text-xs text-on-surface-variant">
+    <p>© 2026 City Medical Portal. All Rights Reserved.</p>
+    <div class="flex gap-4">
+      <span class="status-pulse text-primary font-semibold">Node active: Johannesburg Hub</span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Individual button acknowledgment
+      document.querySelectorAll(".ack-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const row = btn.closest(".alert-row");
+          row.style.opacity = "0.5";
+          btn.disabled = true;
+          btn.textContent = "Acknowledged";
+          btn.className = "px-4 py-2 bg-surface-container-highest text-on-surface-variant/50 rounded-lg text-xs cursor-default";
+        });
+      });
+
+      // Acknowledge all button
+      document.getElementById("ack-all-btn").addEventListener("click", () => {
+        document.querySelectorAll(".ack-btn").forEach((btn) => {
+          if (!btn.disabled) {
+            btn.click();
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

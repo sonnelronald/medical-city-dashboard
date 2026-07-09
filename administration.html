@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>City Medical Portal | Administration Panel</title>
+  <meta name="description" content="City Medical Portal — Manage logistics nodes, dispatch roles, active roster configurations, and system thresholds."/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body class="bg-background text-on-surface">
+
+  <!-- Unified Navigation Wrappers -->
+  <div id="portal-header"></div>
+  <div class="flex">
+    <aside id="portal-sidebar"></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:ml-72 p-container-padding mt-16 pb-16 min-h-screen">
+      
+      <!-- Page Header -->
+      <section class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-metric-lg font-metric-lg text-on-surface mb-1">Administration Control Console</h2>
+          <p class="text-body-md font-body-md text-on-surface-variant">Manage logistics node links, dispatch roles, active roster configurations, and system-wide thresholds.</p>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-card-gap mb-8">
+        
+        <!-- Roster and shift management tool -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-6">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Dispatcher Roster Control</h3>
+          <div class="overflow-x-auto text-xs">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="text-on-surface-variant/70 border-b border-outline-variant/15 font-label-caps text-[10px]">
+                  <th class="py-3 pr-4">Staff Member</th>
+                  <th class="py-3 px-4">Roster Rôle</th>
+                  <th class="py-3 px-4">Shift Schedule</th>
+                  <th class="py-3 px-4">Node Privilege</th>
+                  <th class="py-3 text-right">Edit</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/10">
+                <tr class="hover:bg-white/5">
+                  <td class="py-3 pr-4 font-bold text-on-surface">Sibusiso Mokoena</td>
+                  <td class="py-3 px-4 text-on-surface-variant">Logistics Lead</td>
+                  <td class="py-3 px-4 font-mono text-[10px]">06:00 - 14:00</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20 font-bold uppercase text-[9px]">Supervisor</span></td>
+                  <td class="py-3 text-right"><button class="material-symbols-outlined text-outline hover:text-primary">edit</button></td>
+                </tr>
+                <tr class="hover:bg-white/5">
+                  <td class="py-3 pr-4 font-bold text-on-surface">Lerato Molefe</td>
+                  <td class="py-3 px-4 text-on-surface-variant">Logistics Coordinator</td>
+                  <td class="py-3 px-4 font-mono text-[10px]">06:00 - 14:00</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-bold uppercase text-[9px]">Standard</span></td>
+                  <td class="py-3 text-right"><button class="material-symbols-outlined text-outline hover:text-primary">edit</button></td>
+                </tr>
+                <tr class="hover:bg-white/5">
+                  <td class="py-3 pr-4 font-bold text-on-surface">Elena van Wyk</td>
+                  <td class="py-3 px-4 text-on-surface-variant">Logistics Director</td>
+                  <td class="py-3 px-4 font-mono text-[10px]">08:00 - 17:00</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20 font-bold uppercase text-[9px]">Administrator</span></td>
+                  <td class="py-3 text-right"><button class="material-symbols-outlined text-outline hover:text-primary">edit</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Global Switch toggles -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Node Directives</h3>
+            <p class="text-on-surface-variant text-xs mb-4">Command triggers applying to clinical hub nodes</p>
+          </div>
+          <div class="space-y-4 text-xs">
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-high/40 border border-outline-variant/10">
+              <div>
+                <p class="font-bold text-on-surface">Emergency Override Lock</p>
+                <p class="text-[10px] text-on-surface-variant">Bypasses standard verification delays</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input class="sr-only peer" type="checkbox"/>
+                <div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-high/40 border border-outline-variant/10">
+              <div>
+                <p class="font-bold text-on-surface">Maintenance Lockout mode</p>
+                <p class="text-[10px] text-on-surface-variant">Auto-locks hardware overdue calibrators</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input checked class="sr-only peer" type="checkbox"/>
+                <div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+              </label>
+            </div>
+          </div>
+          <button class="mt-6 w-full bg-secondary-container/20 border border-secondary-container/30 text-secondary py-2.5 rounded-lg text-xs font-bold transition-all hover:bg-secondary/10 uppercase tracking-wider">
+            Broadcast Override Blast
+          </button>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="lg:ml-72 bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center text-xs text-on-surface-variant">
+    <p>© 2026 City Medical Portal. All Rights Reserved.</p>
+    <div class="flex gap-4">
+      <span class="status-pulse text-primary font-semibold">Node active: Johannesburg Hub</span>
+    </div>
+  </footer>
+
+</body>
+</html>

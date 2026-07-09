@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>City Medical Portal | Finance Ledger</title>
+  <meta name="description" content="City Medical Portal — Financial overview of procurement budgets, purchase orders, and expenditure tracking."/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body class="bg-background text-on-surface">
+
+  <!-- Unified Navigation Wrappers -->
+  <div id="portal-header"></div>
+  <div class="flex">
+    <aside id="portal-sidebar"></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:ml-72 p-container-padding mt-16 pb-16 min-h-screen">
+      
+      <!-- Page Header -->
+      <section class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-metric-lg font-metric-lg text-on-surface mb-1">Finance & Procurement Ledger</h2>
+          <p class="text-body-md font-body-md text-on-surface-variant">Strategic tracking of equipment lease revenues, maintenance budgets, and partner hospital invoicing.</p>
+        </div>
+        <div class="relative w-full max-w-xs">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+          <input id="portal-search-trigger" class="w-full bg-surface-container border border-outline-variant/30 rounded-lg py-2 pl-9 pr-3 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Search invoice or facility..." type="text"/>
+        </div>
+      </section>
+
+      <!-- Financial KPIs -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-card-gap mb-8">
+        <div class="glass-card rounded-xl p-5">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">OPERATIONAL INCOME (YTD)</p>
+          <h3 class="font-metric-lg text-metric-lg text-primary">R26,429,850</h3>
+          <span class="text-[11px] text-primary font-bold">+12.5% vs target</span>
+        </div>
+
+        <div class="glass-card rounded-xl p-5">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">PROCUREMENT BUDGET SPENT</p>
+          <h3 class="font-metric-lg text-metric-lg text-on-surface">R12,240,000</h3>
+          <span class="text-[11px] text-on-surface-variant font-bold">Of R18.0M Allocated Limit</span>
+        </div>
+
+        <div class="glass-card rounded-xl p-5">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">PENDING PARTNER BILLING</p>
+          <h3 class="font-metric-lg text-metric-lg text-tertiary">R4,290,100</h3>
+          <span class="text-[11px] text-tertiary font-bold">42 Unpaid Invoices</span>
+        </div>
+
+        <div class="glass-card rounded-xl p-5">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">MAINTENANCE RESERVES</p>
+          <h3 class="font-metric-lg text-metric-lg text-on-surface">R2,500,000</h3>
+          <span class="text-[11px] text-primary">Healthy calibrator reserve</span>
+        </div>
+      </section>
+
+      <!-- Ledger Invoices table -->
+      <section class="glass-card rounded-2xl overflow-hidden">
+        <div class="p-6 border-b border-outline-variant/15 bg-surface-container-high/20 flex justify-between items-center">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">Invoicing Registry</h3>
+          <button class="px-4 py-2 bg-primary text-surface font-bold text-xs rounded-lg active:scale-95 transition-transform">
+            Create Bill Request
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low">
+              <tr class="font-label-caps text-[11px] text-on-surface-variant border-b border-outline-variant/15">
+                <th class="px-6 py-4">Invoice ID / Facility</th>
+                <th class="px-6 py-4">Billing Date</th>
+                <th class="px-6 py-4">Acquisition Charge</th>
+                <th class="px-6 py-4">Invoice Value</th>
+                <th class="px-6 py-4">Payment Status</th>
+                <th class="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="text-xs divide-y divide-outline-variant/10">
+              
+              <tr class="hover:bg-surface-variant/20 transition-colors">
+                <td class="px-6 py-4">
+                  <p class="font-bold text-on-surface text-sm">#INV-2026-X89</p>
+                  <p class="text-[10px] text-on-surface-variant">Gauteng General Hospital</p>
+                </td>
+                <td class="px-6 py-4">12 June 2026</td>
+                <td class="px-6 py-4">
+                  <span class="px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20 font-semibold uppercase text-[10px]">Ventilator Lease</span>
+                </td>
+                <td class="px-6 py-4 font-mono font-bold">R420,000</td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold border border-primary/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span> Paid
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <button class="p-2 hover:bg-primary/10 text-primary rounded-lg transition-colors" title="Download Spec Sheet">
+                    <span class="material-symbols-outlined text-[18px]">download</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-variant/20 transition-colors">
+                <td class="px-6 py-4">
+                  <p class="font-bold text-on-surface text-sm">#INV-2026-Y12</p>
+                  <p class="text-[10px] text-on-surface-variant">Cape Town Medi-Clinic</p>
+                </td>
+                <td class="px-6 py-4">08 June 2026</td>
+                <td class="px-6 py-4">
+                  <span class="px-2 py-0.5 rounded bg-tertiary-container/10 text-tertiary-container border border-tertiary-container/20 font-semibold uppercase text-[10px]">Ultrasound Lease</span>
+                </td>
+                <td class="px-6 py-4 font-mono font-bold">R180,000</td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[10px] font-bold border border-tertiary/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary mr-1.5"></span> Pending
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <button class="p-2 hover:bg-primary/10 text-primary rounded-lg transition-colors" title="Download Spec Sheet">
+                    <span class="material-symbols-outlined text-[18px]">download</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-variant/20 transition-colors">
+                <td class="px-6 py-4">
+                  <p class="font-bold text-on-surface text-sm">#INV-2026-A45</p>
+                  <p class="text-[10px] text-on-surface-variant">Pretoria Trauma Hub</p>
+                </td>
+                <td class="px-6 py-4">02 June 2026</td>
+                <td class="px-6 py-4">
+                  <span class="px-2 py-0.5 rounded bg-error-container/20 text-error border border-error-container/30 font-semibold uppercase text-[10px]">Robotics Maint</span>
+                </td>
+                <td class="px-6 py-4 font-mono font-bold">R650,000</td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold border border-primary/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span> Paid
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <button class="p-2 hover:bg-primary/10 text-primary rounded-lg transition-colors" title="Download Spec Sheet">
+                    <span class="material-symbols-outlined text-[18px]">download</span>
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="lg:ml-72 bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center text-xs text-on-surface-variant">
+    <p>© 2026 City Medical Portal. All Rights Reserved.</p>
+    <div class="flex gap-4">
+      <span class="status-pulse text-primary font-semibold">Node active: Johannesburg Hub</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Medical City Portal | Agent Sales Performance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body class="bg-background text-on-surface">
+
+  <!-- Unified Navigation Wrappers -->
+  <div id="portal-header"></div>
+  <div class="flex">
+    <aside id="portal-sidebar"></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:ml-72 p-container-padding mt-16 pb-16 min-h-screen">
+      
+      <!-- Header & Time Selector -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <h1 class="font-headline-md text-[36px] leading-tight font-extrabold text-on-surface tracking-tight mb-1">Agent Sales Performance</h1>
+          <p class="text-on-surface-variant font-body-lg">Real-time revenue monitoring and clinical acquisition metrics.</p>
+        </div>
+        <div class="flex bg-surface-container-high p-1 rounded-xl border border-outline-variant/20 time-selector">
+          <button class="px-4 py-2 rounded-lg text-label-caps text-[12px] text-on-surface-variant hover:text-primary transition-colors">Daily</button>
+          <button class="px-4 py-2 rounded-lg text-label-caps text-[12px] text-on-surface-variant hover:text-primary transition-colors">Weekly</button>
+          <button class="px-4 py-2 rounded-lg text-label-caps text-[12px] bg-primary text-on-primary font-bold shadow-lg shadow-primary/20">Monthly</button>
+          <button class="px-4 py-2 rounded-lg text-label-caps text-[12px] text-on-surface-variant hover:text-primary transition-colors">Quarterly</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-8">
+        <!-- Total Sales -->
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+            <span class="material-symbols-outlined text-[64px] text-primary">payments</span>
+          </div>
+          <div class="relative z-10">
+            <span class="font-label-caps text-label-caps text-on-surface-variant mb-4 block">Total Sales</span>
+            <div class="font-metric-lg text-metric-lg text-on-surface">R26,429,850</div>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="flex items-center text-primary text-[14px] font-semibold">
+                <span class="material-symbols-outlined text-[18px]">trending_up</span>
+                +12.5%
+              </span>
+              <span class="text-on-surface-variant text-[12px]">vs last month</span>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 w-full h-1.5 bg-primary/20">
+            <div class="h-full bg-primary" style="width: 75%"></div>
+          </div>
+        </div>
+
+        <!-- Avg Deal Value -->
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+            <span class="material-symbols-outlined text-[64px] text-primary">analytics</span>
+          </div>
+          <div class="relative z-10">
+            <span class="font-label-caps text-label-caps text-on-surface-variant mb-4 block">Avg. Deal Value</span>
+            <div class="font-metric-lg text-metric-lg text-on-surface">R449,310</div>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="flex items-center text-primary text-[14px] font-semibold">
+                <span class="material-symbols-outlined text-[18px]">trending_up</span>
+                +4.2%
+              </span>
+              <span class="text-on-surface-variant text-[12px]">vs last month</span>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 w-full h-1.5 bg-primary/20">
+            <div class="h-full bg-primary" style="width: 60%"></div>
+          </div>
+        </div>
+
+        <!-- Top Agent -->
+        <a href="profile.html" class="glass-card rounded-2xl p-6 relative overflow-hidden group block">
+          <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+            <span class="material-symbols-outlined text-[64px] text-tertiary">military_tech</span>
+          </div>
+          <div class="relative z-10">
+            <span class="font-label-caps text-label-caps text-on-surface-variant mb-4 block">Top Performing Agent</span>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full border-2 border-primary overflow-hidden pulse-teal">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjEjQ6JwRr20oTX-fdksKn_Z1R7LTUmu3-vFRVl3K0AiAb2AwW_Au2_yBZWrC8G0pJ7LjTdFcVQ81BPlUo-pBtbM5mvxBmYGsydFx632D7QS0FdrH1AxSjUSg_Vo8VsNaXSW9ImpXQhR3xwyOOoGjZ_qDdeeeF9niENa13rGjobzn-IQrTB81i7gwx6KAQSwARYfgppcrNSAL3PCIXhPP-Trb1zZAu_kTrwM5AK8uzI22QoovH7buEODvQLs9uYG6NLUa2iR0gyC4" alt="Sibusiso Mokoena" />
+              </div>
+              <div>
+                <div class="font-headline-sm text-headline-sm text-on-surface">Sibusiso Mokoena</div>
+                <div class="text-on-surface-variant text-[12px]">R8.9M Volume</div>
+              </div>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 w-full h-1.5 bg-tertiary/20">
+            <div class="h-full bg-tertiary" style="width: 90%"></div>
+          </div>
+        </a>
+
+        <!-- Sales Growth -->
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+            <span class="material-symbols-outlined text-[64px] text-primary">rocket_launch</span>
+          </div>
+          <div class="relative z-10">
+            <span class="font-label-caps text-label-caps text-on-surface-variant mb-4 block">Sales Growth %</span>
+            <div class="font-metric-lg text-metric-lg text-on-surface">24.8%</div>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="flex items-center text-primary text-[14px] font-semibold">
+                <span class="material-symbols-outlined text-[18px]">trending_up</span>
+                +3.1%
+              </span>
+              <span class="text-on-surface-variant text-[12px]">target: 20%</span>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 w-full h-1.5 bg-primary/20">
+            <div class="h-full bg-primary" style="width: 82%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Chart Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-8">
+        <div class="lg:col-span-2 glass-card rounded-3xl p-8 bg-gradient-to-br from-primary/5 to-transparent">
+          <div class="flex justify-between items-center mb-8">
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Revenue Trends</h3>
+              <p class="text-on-surface-variant text-body-md">Aggregated performance across all clinics.</p>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-primary"></div>
+                <span class="text-label-caps text-on-surface-variant">Revenue</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-outline"></div>
+                <span class="text-label-caps text-on-surface-variant">Projected</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="relative h-[300px] w-full">
+            <svg class="w-full h-full overflow-visible" viewBox="0 0 800 300">
+              <defs>
+                <linearGradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#5bb8f5" stop-opacity="0.3"></stop>
+                  <stop offset="100%" stop-color="#5bb8f5" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Grid Lines -->
+              <line stroke="rgba(255,255,255,0.05)" x1="0" x2="800" y1="0" y2="0"></line>
+              <line stroke="rgba(255,255,255,0.05)" x1="0" x2="800" y1="75" y2="75"></line>
+              <line stroke="rgba(255,255,255,0.05)" x1="0" x2="800" y1="150" y2="150"></line>
+              <line stroke="rgba(255,255,255,0.05)" x1="0" x2="800" y1="225" y2="225"></line>
+              <line stroke="rgba(255,255,255,0.05)" x1="0" x2="800" y1="300" y2="300"></line>
+              <!-- Area -->
+              <path d="M0,250 L100,230 L200,260 L300,180 L400,140 L500,190 L600,110 L700,130 L800,80 L800,300 L0,300 Z" fill="url(#chartGradient)"></path>
+              <!-- Line -->
+              <path class="chart-path animated-line-path" d="M0,250 L100,230 L200,260 L300,180 L400,140 L500,190 L600,110 L700,130 L800,80" fill="none" stroke="#5bb8f5" stroke-linecap="round" stroke-width="4"></path>
+              <!-- Data Points -->
+              <circle cx="0" cy="250" fill="#5bb8f5" r="4"></circle>
+              <circle cx="300" cy="180" fill="#5bb8f5" r="4"></circle>
+              <circle cx="600" cy="110" fill="#5bb8f5" r="4"></circle>
+              <circle cx="800" cy="80" fill="#5bb8f5" r="6"></circle>
+            </svg>
+            <div class="absolute top-[80px] right-0 translate-x-1/2 translate-y-[-100%] bg-primary text-surface px-3 py-1.5 rounded-lg text-label-caps font-bold shadow-xl shadow-primary/20">R26.4M</div>
+          </div>
+          <div class="flex justify-between mt-6 px-2 text-label-caps text-on-surface-variant">
+            <span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span><span>AUG</span><span>SEP</span>
+          </div>
+        </div>
+
+        <!-- Market Distribution & Incentive Promotion -->
+        <div class="flex flex-col gap-gutter">
+          <div class="glass-card rounded-3xl p-6 flex-1">
+            <h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Channel Split</h3>
+            <div class="flex flex-col gap-6">
+              <div class="space-y-2">
+                <div class="flex justify-between text-label-caps text-xs">
+                  <span class="text-on-surface">Direct Sales</span>
+                  <span class="text-primary font-bold">64%</span>
+                </div>
+                <div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 64%"></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-label-caps text-xs">
+                  <span class="text-on-surface">Referral Network</span>
+                  <span class="text-primary font-bold">22%</span>
+                </div>
+                <div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+                  <div class="h-full bg-primary-container rounded-full" style="width: 22%"></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-label-caps text-xs">
+                  <span class="text-on-surface">In-Clinic Events</span>
+                  <span class="text-tertiary font-bold">14%</span>
+                </div>
+                <div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+                  <div class="h-full bg-tertiary rounded-full" style="width: 14%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card rounded-3xl p-6 bg-primary text-surface border-none shadow-lg shadow-primary/10">
+            <div class="flex items-center justify-between mb-4">
+              <span class="material-symbols-outlined text-[32px]">campaign</span>
+              <span class="bg-surface text-primary px-2.5 py-1 rounded text-[10px] font-bold">LIVE</span>
+            </div>
+            <h4 class="font-headline-sm text-headline-sm font-bold mb-1">New Incentive Program</h4>
+            <p class="text-[13px] opacity-90 leading-relaxed">Reach your quarterly target by Oct 15 to qualify for the Medical City Gala VIP rewards.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Leaderboard -->
+      <div class="glass-card rounded-3xl overflow-hidden">
+        <div class="p-8 border-b border-outline-variant/10 flex justify-between items-center">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">Agent Leaderboard</h3>
+          <a href="agent-monitoring.html" class="flex items-center gap-2 text-label-caps text-primary hover:underline underline-offset-4 text-xs font-bold">
+            View All Agents <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead>
+              <tr class="text-label-caps text-on-surface-variant border-b border-outline-variant/10 text-xs">
+                <th class="px-8 py-5 font-bold">Rank</th>
+                <th class="px-8 py-5 font-bold">Agent Name</th>
+                <th class="px-8 py-5 font-bold text-right">Sales Volume</th>
+                <th class="px-8 py-5 font-bold text-right">Deals</th>
+                <th class="px-8 py-5 font-bold text-right">Conversion</th>
+                <th class="px-8 py-5 font-bold text-center">Trend</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/5 text-xs">
+              
+              <tr class="hover:bg-surface-variant/20 transition-colors group">
+                <td class="px-8 py-6"><span class="w-8 h-8 flex items-center justify-center rounded-lg bg-tertiary/10 text-tertiary font-bold">1</span></td>
+                <td class="px-8 py-6">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full border border-white/10 overflow-hidden">
+                      <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjEjQ6JwRr20oTX-fdksKn_Z1R7LTUmu3-vFRVl3K0AiAb2AwW_Au2_yBZWrC8G0pJ7LjTdFcVQ81BPlUo-pBtbM5mvxBmYGsydFx632D7QS0FdrH1AxSjUSg_Vo8VsNaXSW9ImpXQhR3xwyOOoGjZ_qDdeeeF9niENa13rGjobzn-IQrTB81i7gwx6KAQSwARYfgppcrNSAL3PCIXhPP-Trb1zZAu_kTrwM5AK8uzI22QoovH7buEODvQLs9uYG6NLUa2iR0gyC4" alt="Agent" />
+                    </div>
+                    <div>
+                      <div class="font-headline-sm text-[14px] text-on-surface">Sibusiso Mokoena</div>
+                      <div class="text-[11px] text-on-surface-variant">Senior Clinical Consultant</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-8 py-6 text-right font-metric-lg text-[18px] text-on-surface">R8,917,000</td>
+                <td class="px-8 py-6 text-right text-on-surface">42</td>
+                <td class="px-8 py-6 text-right">
+                  <div class="inline-flex items-center gap-2 text-primary font-bold">
+                    <div class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_#5bb8f5]"></div>
+                    18.4%
+                  </div>
+                </td>
+                <td class="px-8 py-6 text-center"><span class="material-symbols-outlined text-primary">trending_up</span></td>
+              </tr>
+
+              <tr class="hover:bg-surface-variant/20 transition-colors group">
+                <td class="px-8 py-6"><span class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-high text-on-surface font-bold">2</span></td>
+                <td class="px-8 py-6">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full border border-white/10 overflow-hidden">
+                      <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpX0eUpa_YbXrgrez-DGfyJTh8stbHUZTEP4f9967LJBdC0BThCdhyL_QSWOIe172Zx8TAuecvM17YVTDnoPegK6jm39DjpsHlNL8O-vlOVdQ3nPBMortuH9VEgIVBZo1ztPvcc7bZpSUlWY398v05inHLo5k7k7pP3GDFYP0sZODysNXatd8lifelXTK7YvelAfweeTABj8WUOu1ahxjq3_dMhtg_tKAhT_Rs5BMQEyZNS0VDxvXy_pNfDTspTMf_cYH-IGsu6HU" alt="Agent" />
+                    </div>
+                    <div>
+                      <div class="font-headline-sm text-[14px] text-on-surface">Zanele Dlamini</div>
+                      <div class="text-[11px] text-on-surface-variant">Enterprise Account Lead</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-8 py-6 text-right font-metric-lg text-[18px] text-on-surface">R7,311,200</td>
+                <td class="px-8 py-6 text-right text-on-surface">36</td>
+                <td class="px-8 py-6 text-right">
+                  <div class="inline-flex items-center gap-2 text-primary font-bold">
+                    <div class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_#5bb8f5]"></div>
+                    15.2%
+                  </div>
+                </td>
+                <td class="px-8 py-6 text-center"><span class="material-symbols-outlined text-primary">trending_up</span></td>
+              </tr>
+
+              <tr class="hover:bg-surface-variant/20 transition-colors group">
+                <td class="px-8 py-6"><span class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-high text-on-surface font-bold">3</span></td>
+                <td class="px-8 py-6">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full border border-white/10 overflow-hidden">
+                      <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVOv79CnLiOcnCTQ0y2x5agtt2ac2_yyQ-3G9lFzmVUw6spPzKZfcEwueKz_PO8ANpQiN2Sa8tiTcOAWYDq1I2wKnGT2hT6yJdUYlVKIBczCOc_oeeRGNbpusYq5y_3YXvuMVM0CLCZAB4weAzGikadP1qDFDF6N7MkhhvW4NmDu-nTc5ASiSsCo1sNN-4EoMQBpcXvlpMxvvEArsgvfW2lUnN2ffH6QaTcAmxE8XXx466A62kKprG3NoQjY5MTCqYdVzXUDhv-1Q" alt="Agent" />
+                    </div>
+                    <div>
+                      <div class="font-headline-sm text-[14px] text-on-surface">Thabo Molefe</div>
+                      <div class="text-[11px] text-on-surface-variant">Clinical Network Manager</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-8 py-6 text-right font-metric-lg text-[18px] text-on-surface">R5,929,250</td>
+                <td class="px-8 py-6 text-right text-on-surface">29</td>
+                <td class="px-8 py-6 text-right">
+                  <div class="inline-flex items-center gap-2 text-secondary font-bold">
+                    <div class="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_8px_#ffb2b7]"></div>
+                    12.8%
+                  </div>
+                </td>
+                <td class="px-8 py-6 text-center"><span class="material-symbols-outlined text-secondary">trending_flat</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="lg:ml-72 bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center text-xs text-on-surface-variant">
+    <p>© 2026 Medical City Portal. All Rights Reserved.</p>
+    <div class="flex gap-4">
+      <span class="status-pulse text-primary font-semibold">Node active: Johannesburg Hub</span>
+    </div>
+  </footer>
+
+</body>
+</html>

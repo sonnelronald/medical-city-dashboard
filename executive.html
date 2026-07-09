@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>City Medical Portal | Executive Strategic Dashboard</title>
+  <meta name="description" content="City Medical Portal — Strategic governance console reflecting clinical throughput, compliance, and financial allocations."/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body class="bg-background text-on-surface">
+
+  <!-- Unified Navigation Wrappers -->
+  <div id="portal-header"></div>
+  <div class="flex">
+    <aside id="portal-sidebar"></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:ml-72 p-container-padding mt-16 pb-16 min-h-screen">
+      
+      <!-- Dashboard Top Header Section -->
+      <section class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-metric-lg font-metric-lg text-on-surface mb-1">Executive Administration</h2>
+          <p class="text-body-md font-body-md text-on-surface-variant">Strategic governance console reflecting clinical throughput, compliance indices, and macro-financial allocations.</p>
+        </div>
+        <div class="flex bg-surface-container-high p-1 rounded-xl border border-outline-variant/20 time-selector">
+          <button class="px-6 py-2 rounded-lg font-label-caps text-[12px] bg-primary text-on-primary shadow-lg transition-all">Month</button>
+          <button class="px-6 py-2 rounded-lg font-label-caps text-[12px] text-on-surface-variant hover:text-primary transition-colors">Quarter</button>
+          <button class="px-6 py-2 rounded-lg font-label-caps text-[12px] text-on-surface-variant hover:text-primary transition-colors">Year</button>
+        </div>
+      </section>
+
+      <!-- Macro Executive KPIs -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-card-gap mb-8">
+        <div class="glass-card rounded-xl p-5 relative overflow-hidden">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">CLINICAL COMPLIANCE INDEX</p>
+          <h3 class="font-metric-lg text-metric-lg text-primary">98.6%</h3>
+          <div class="mt-4 flex items-center gap-1.5 text-primary text-xs">
+            <span class="material-symbols-outlined text-[16px]">verified</span>
+            <span class="font-bold">Accredited Operations</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 relative overflow-hidden">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">AGGREGATE MONTHLY BUDGET</p>
+          <h3 class="font-metric-lg text-metric-lg text-on-surface">R18,000,000</h3>
+          <div class="mt-4 flex items-center gap-2">
+            <div class="w-full bg-surface-container-highest/50 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-primary h-full" style="width: 68%"></div>
+            </div>
+            <span class="text-xs font-bold text-outline">68%</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 relative overflow-hidden">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">FLEET NETWORK SYNC STATUS</p>
+          <h3 class="font-metric-lg text-metric-lg text-on-surface">4,821 Nodes</h3>
+          <div class="mt-4 flex items-center gap-1.5 text-primary text-xs">
+            <span class="material-symbols-outlined text-[16px]">satellite_alt</span>
+            <span class="font-bold">Global Link Active</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 relative overflow-hidden">
+          <p class="text-on-surface-variant font-label-caps text-[11px] mb-2">STAFF UTILIZATION RATE</p>
+          <h3 class="font-metric-lg text-metric-lg text-on-surface">86.4%</h3>
+          <div class="mt-4 flex items-center gap-1.5 text-on-surface-variant text-xs">
+            <span class="material-symbols-outlined text-[16px]">hourglass_empty</span>
+            <span>Avg Active Shift: 8.5 Hours</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento-style Split Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-card-gap mb-8">
+        <!-- SVG Allocation Chart -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-6">
+          <div class="flex justify-between items-center mb-6">
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Sector Allocation & Spend</h3>
+              <p class="text-on-surface-variant text-xs">Operational resource distribution across primary units</p>
+            </div>
+            <div class="flex gap-4 text-xs font-label-caps">
+              <div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded bg-primary"></div><span>Budget</span></div>
+              <div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded bg-surface-container-highest"></div><span>Spent</span></div>
+            </div>
+          </div>
+          
+          <div class="h-64 w-full flex items-end justify-between px-4 gap-6">
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full flex gap-1 items-end h-[85%]">
+                <div class="flex-1 bg-primary/80 rounded-t mock-chart-bar" style="height: 90%"><div class="bar-tooltip hidden">Vol - 135</div></div>
+                <div class="flex-1 bg-surface-container-highest rounded-t" style="height: 70%"></div>
+              </div>
+              <span class="text-[10px] font-label-caps text-on-surface-variant">Trauma Units</span>
+            </div>
+
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full flex gap-1 items-end h-[85%]">
+                <div class="flex-1 bg-primary/80 rounded-t mock-chart-bar" style="height: 60%"></div>
+                <div class="flex-1 bg-surface-container-highest rounded-t" style="height: 45%"></div>
+              </div>
+              <span class="text-[10px] font-label-caps text-on-surface-variant">Biologics</span>
+            </div>
+
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full flex gap-1 items-end h-[85%]">
+                <div class="flex-1 bg-primary/80 rounded-t mock-chart-bar" style="height: 75%"></div>
+                <div class="flex-1 bg-surface-container-highest rounded-t" style="height: 68%"></div>
+              </div>
+              <span class="text-[10px] font-label-caps text-on-surface-variant">Emergency Fleet</span>
+            </div>
+
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full flex gap-1 items-end h-[85%]">
+                <div class="flex-1 bg-primary/80 rounded-t mock-chart-bar" style="height: 45%"></div>
+                <div class="flex-1 bg-surface-container-highest rounded-t" style="height: 30%"></div>
+              </div>
+              <span class="text-[10px] font-label-caps text-on-surface-variant">Diagnostics</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Override / Priority Checklist -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Executive Mandates</h3>
+            <p class="text-on-surface-variant text-xs mb-4">Urgent authorizations pending clinical command oversight</p>
+          </div>
+          <div class="space-y-4 flex-1">
+            <label class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-high/40 hover:bg-surface-container-high transition-colors cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-variant bg-transparent text-primary focus:ring-primary mt-0.5" />
+              <div>
+                <p class="text-xs font-bold text-on-surface">Approve Biologics Purchase Order</p>
+                <p class="text-[10px] text-on-surface-variant">Release R4.2M for cold-chain vaccines shipment.</p>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-high/40 hover:bg-surface-container-high transition-colors cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-variant bg-transparent text-primary focus:ring-primary mt-0.5" />
+              <div>
+                <p class="text-xs font-bold text-on-surface">Authorize Emergency Overdrive</p>
+                <p class="text-[10px] text-on-surface-variant">Bypass standard queue for Gauteng General surgical kits.</p>
+              </div>
+            </label>
+          </div>
+          <button class="mt-4 w-full bg-primary text-on-primary py-2.5 rounded-lg text-xs font-bold transition-all hover:brightness-110 active:scale-95 shadow-md shadow-primary/20">
+            Submit Approvals
+          </button>
+        </div>
+      </div>
+
+      <!-- Critical Incident Registry Table -->
+      <section class="glass-card rounded-2xl overflow-hidden">
+        <div class="p-6 border-b border-outline-variant/15 bg-surface-container-high/20">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">Active Operations Escalation Logs</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low">
+              <tr class="font-label-caps text-[11px] text-on-surface-variant border-b border-outline-variant/15">
+                <th class="px-6 py-4">Incident ID</th>
+                <th class="px-6 py-4">Trigger / Facility</th>
+                <th class="px-6 py-4">Escalation Unit</th>
+                <th class="px-6 py-4">Active Duration</th>
+                <th class="px-6 py-4">Compliance Status</th>
+              </tr>
+            </thead>
+            <tbody class="text-xs divide-y divide-outline-variant/10">
+              <tr class="hover:bg-surface-variant/20 transition-colors">
+                <td class="px-6 py-4 font-mono text-primary font-bold">INC-2026-042</td>
+                <td class="px-6 py-4">
+                  <p class="font-bold text-on-surface">Gauteng General Unit</p>
+                  <p class="text-[10px] text-on-surface-variant">Ventilator stock out alert</p>
+                </td>
+                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-error-container/20 text-error border border-error-container/30 uppercase text-[10px] font-bold">Life Support</span></td>
+                <td class="px-6 py-4 font-mono active-timer">08:24</td>
+                <td class="px-6 py-4 text-secondary font-bold uppercase tracking-wider">Unresolved</td>
+              </tr>
+              <tr class="hover:bg-surface-variant/20 transition-colors">
+                <td class="px-6 py-4 font-mono text-primary font-bold">INC-2026-039</td>
+                <td class="px-6 py-4">
+                  <p class="font-bold text-on-surface">Sector 4 Depot</p>
+                  <p class="text-[10px] text-on-surface-variant">Maintenance calibration overdue</p>
+                </td>
+                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary border border-tertiary-container/30 uppercase text-[10px] font-bold">Compliance</span></td>
+                <td class="px-6 py-4 font-mono">Completed</td>
+                <td class="px-6 py-4 text-primary font-bold uppercase tracking-wider">Resolved</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="lg:ml-72 bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center text-xs text-on-surface-variant">
+    <p>© 2026 City Medical Portal. All Rights Reserved.</p>
+    <div class="flex gap-4">
+      <span class="status-pulse text-primary font-semibold">Node active: Johannesburg Hub</span>
+    </div>
+  </footer>
+
+</body>
+</html>

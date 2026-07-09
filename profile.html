@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>City Medical Portal | User Profile</title>
+  <meta name="description" content="City Medical Portal — Dispatcher credentials, active shift settings, and terminal security records."/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link href="../assets/css/main.css" rel="stylesheet"/>
+  <script src="../assets/js/app.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body class="bg-background text-on-surface">
+
+  <!-- Unified Navigation Wrappers -->
+  <div id="portal-header"></div>
+  <div class="flex">
+    <aside id="portal-sidebar"></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:ml-72 p-container-padding mt-16 pb-16 min-h-screen">
+      
+      <!-- Page Header -->
+      <section class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-metric-lg font-metric-lg text-on-surface mb-1">Roster Profile</h2>
+          <p class="text-body-md font-body-md text-on-surface-variant">Dispatcher credentials, active shift settings, and terminal security records.</p>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-card-gap mb-8">
+        
+        <!-- Profile Card -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col items-center text-center">
+          <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-primary/30 pulse-teal mb-4">
+            <img id="profile-avatar" class="w-full h-full object-cover" src="" alt="Profile Avatar" />
+          </div>
+          <h3 id="profile-name" class="font-headline-md text-on-surface text-lg font-bold"></h3>
+          <p id="profile-role" class="text-xs text-primary font-semibold uppercase tracking-wider mb-4"></p>
+          <div class="w-full h-[1px] bg-outline-variant/20 mb-4"></div>
+          
+          <div class="w-full space-y-3 text-left text-xs">
+            <div class="flex justify-between">
+              <span class="text-on-surface-variant">Active Shift:</span>
+              <span id="profile-shift" class="font-semibold text-on-surface font-mono"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-on-surface-variant">Node ID:</span>
+              <span class="font-semibold text-on-surface font-mono">NODE_0842_MC</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-on-surface-variant">Certifications:</span>
+              <span class="text-primary font-semibold text-right">SASA Logistics Sync</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Session records & security details -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">security</span>
+              <span>Secure Session Audit</span>
+            </h3>
+            
+            <div class="space-y-4 text-xs">
+              <div class="p-4 bg-surface-container-high/40 rounded-lg border border-outline-variant/15 space-y-2">
+                <p class="font-bold text-on-surface">Compliance Clearance</p>
+                <p class="text-[11px] text-on-surface-variant leading-relaxed">Authorized for emergency overrides and device priority recalibration triggers under protocol v4.2.</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="p-3 bg-surface-container/50 rounded-lg">
+                  <p class="text-on-surface-variant text-[10px] uppercase font-label-caps mb-1">Encryption Mode</p>
+                  <p class="font-bold text-primary">AES-256 Enabled</p>
+                </div>
+                <div class="p-3 bg-surface-container/50 rounded-lg">
+                  <p class="text-on-surface-variant text-[10px] uppercase font-label-caps mb-1">Node Sync latency</p>
+                  <p class="font-bold text-primary">12ms (Optimal)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Session Actions Log -->
+          <div class="mt-6 border-t border-outline-variant/15 pt-4">
+            <h4 class="font-label-caps text-on-surface-variant uppercase tracking-wider text-[10px] mb-3">Recent Actions this Session</h4>
+            <div class="space-y-2 text-[11px]">
+              <div class="flex justify-between text-on-surface-variant">
+                <span>· Logged in to terminal node</span>
+                <span class="font-mono">10:05 AM</span>
+              </div>
+              <div class="flex justify-between text-on-surface-variant">
+                <span>· Viewed Clinical Inventory</span>
+                <span class="font-mono">10:06 AM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="lg:ml-72 bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center text-xs text-on-surface-variant">
+    <p>© 2026 City Medical Portal. All Rights Reserved.</p>
+    <div class="flex gap-4">
+      <span class="status-pulse text-primary font-semibold">Node active: Johannesburg Hub</span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const activeUser = JSON.parse(localStorage.getItem("activeUser"));
+      if (activeUser) {
+        document.getElementById("profile-avatar").src = activeUser.avatar;
+        document.getElementById("profile-name").textContent = activeUser.name;
+        document.getElementById("profile-role").textContent = activeUser.role;
+        document.getElementById("profile-shift").textContent = activeUser.shift;
+      }
+    });
+  </script>
+
+</body>
+</html>
